@@ -1,0 +1,2390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jeki Games | Official Game Studio</title>
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome for clean icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        jeki: {
+                            orange: '#F97316',
+                            orangeDark: '#EA580C',
+                            orangeLight: '#FFF7ED',
+                            green: '#10B981',
+                            greenDark: '#059669',
+                            greenLight: '#ECFDF5',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 font-sans antialiased flex flex-col min-h-screen selection:bg-orange-500 selection:text-white transition-colors duration-200">
+
+    <!-- ================= NAVIGATION BAR ================= -->
+    <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm transition-colors">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                
+                <!-- Studio Brand Logo -->
+                <a href="#homepage" data-route="homepage" class="nav-link flex items-center gap-3 group focus:outline-none">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-orange-500 to-orange-600 flex items-center justify-center text-white font-extrabold text-xl shadow-md shadow-orange-500/20 group-hover:scale-105 transition-transform">
+                        J
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-extrabold text-lg tracking-tight text-slate-900 dark:text-white leading-none">
+                            JEKI <span class="text-orange-500">GAMES</span>
+                        </span>
+                        <span class="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 tracking-wider uppercase mt-0.5">
+                            Game Studio
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links + Theme Toggle -->
+                <div class="hidden md:flex items-center space-x-1 lg:space-x-2">
+                    <nav class="flex items-center space-x-1 lg:space-x-2" aria-label="Main Navigation">
+                        <a href="#homepage" data-route="homepage" class="nav-link px-4 py-2 rounded-xl text-sm font-semibold transition-all duration-150">
+                            Homepage
+                        </a>
+                        <a href="#games" data-route="games" class="nav-link px-4 py-2 rounded-xl text-sm font-semibold transition-all duration-150">
+                            Games
+                        </a>
+                        <a href="#bots" data-route="bots" class="nav-link px-4 py-2 rounded-xl text-sm font-semibold transition-all duration-150">
+                            Bots
+                        </a>
+                        <a href="#bulletins" data-route="bulletins" class="nav-link px-4 py-2 rounded-xl text-sm font-semibold transition-all duration-150">
+                            Jeki Bulletins
+                        </a>
+                        <a href="#about" data-route="about" class="nav-link px-4 py-2 rounded-xl text-sm font-semibold transition-all duration-150">
+                            About Us
+                        </a>
+                    </nav>
+
+                    <!-- Light / Dark Mode Toggle Button (Desktop) -->
+                    <button type="button" onclick="toggleTheme()" aria-label="Toggle Light or Dark Mode"
+                        class="ml-2 w-10 h-10 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-amber-400 hover:border-orange-400 flex items-center justify-center transition-colors">
+                        <i class="theme-toggle-icon fa-solid fa-moon text-sm"></i>
+                    </button>
+                </div>
+
+                <!-- Mobile Theme Toggle + Hamburger Menu Button -->
+                <div class="flex md:hidden items-center gap-2">
+                    <button type="button" onclick="toggleTheme()" aria-label="Toggle Light or Dark Mode"
+                        class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-amber-400 focus:outline-none transition-colors">
+                        <i class="theme-toggle-icon fa-solid fa-moon text-base"></i>
+                    </button>
+                    <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" aria-expanded="false"
+                        class="p-2.5 rounded-xl text-slate-700 dark:text-slate-200 hover:text-orange-600 hover:bg-orange-50 dark:hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-orange-500 transition-colors">
+                        <i id="menu-icon" class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-4 pt-2 pb-4 space-y-1 shadow-lg">
+            <a href="#homepage" data-route="homepage" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-semibold transition-colors">
+                <i class="fa-solid fa-house w-6 text-orange-500"></i> Homepage
+            </a>
+            <a href="#games" data-route="games" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-semibold transition-colors">
+                <i class="fa-solid fa-gamepad w-6 text-orange-500"></i> Games
+            </a>
+            <a href="#bots" data-route="bots" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-semibold transition-colors">
+                <i class="fa-solid fa-robot w-6 text-emerald-500"></i> Bots
+            </a>
+            <a href="#bulletins" data-route="bulletins" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-semibold transition-colors">
+                <i class="fa-solid fa-newspaper w-6 text-orange-500"></i> Jeki Bulletins
+            </a>
+            <a href="#about" data-route="about" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-semibold transition-colors">
+                <i class="fa-solid fa-users w-6 text-emerald-500"></i> About Us
+            </a>
+        </div>
+    </header>
+
+    <!-- ================= MAIN PAGE CONTAINER ================= -->
+    <!-- Each section below acts as its own dedicated page view via clean hash routing -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+
+        <!-- =========================================================
+             PAGE 1: HOMEPAGE (Minimalist, Clean Studio Showcase)
+        ========================================================== -->
+        <section id="page-homepage" class="page-view space-y-16 py-4 sm:py-8">
+            <!-- Centered Minimalist Studio Hero -->
+            <div class="text-center max-w-2xl mx-auto space-y-5">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-bold bg-orange-50 dark:bg-orange-950/70 text-orange-600 dark:text-orange-400 border border-orange-200/80 dark:border-orange-800/70">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                    JEKI GAMES STUDIO
+                </div>
+
+                <h1 class="text-4xl sm:text-6xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-[1.1]">
+                    Building <span class="text-orange-500">Ego Strikers</span> &amp; <span class="text-emerald-600 dark:text-emerald-400">Elemental Battlegrounds</span>.
+                </h1>
+
+                <p class="text-base sm:text-lg text-slate-500 dark:text-slate-400 leading-relaxed">
+                    Independent game studio crafting fast-paced competitive games. Both titles are currently in active development.
+                </p>
+
+                <div class="pt-2 flex flex-wrap items-center justify-center gap-3">
+                    <a href="#games" data-route="games" class="nav-link inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-orange-500 hover:bg-orange-600 text-white font-bold text-sm shadow-sm transition-all">
+                        Explore Games
+                    </a>
+                    <a href="#bulletins" data-route="bulletins" class="nav-link inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-800 font-bold text-sm transition-all">
+                        Jeki Bulletins
+                    </a>
+                </div>
+            </div>
+
+            <!-- Clean 2-Card Game Lineup -->
+            <div class="max-w-4xl mx-auto">
+                <div class="flex items-center justify-between mb-5 px-1">
+                    <h2 class="text-xs font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500">Our Games</h2>
+                    <a href="#games" data-route="games" class="nav-link text-xs font-bold text-orange-600 dark:text-orange-400 hover:underline">
+                        View All &rarr;
+                    </a>
+                </div>
+
+                <div id="home-games-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Clean game cards rendered dynamically via JavaScript -->
+                </div>
+            </div>
+
+            <!-- Minimalist Single-Line Latest Bulletin Bar -->
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span id="home-latest-badge" class="shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">
+                            Latest Bulletin
+                        </span>
+                        <span id="home-latest-title" class="text-sm font-bold text-slate-900 dark:text-white truncate">
+                            Ego Strikers: Pre-Alpha Physics &amp; Striker Flow Devlog
+                        </span>
+                    </div>
+                    <a href="#bulletins" data-route="bulletins" class="nav-link shrink-0 text-xs font-bold text-orange-600 dark:text-orange-400 hover:underline">
+                        Read Update &rarr;
+                    </a>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- =========================================================
+             PAGE 2: GAMES (Dynamically Rendered from Saved Games)
+        ========================================================== -->
+        <section id="page-games" class="page-view hidden space-y-10">
+            <div class="border-b border-slate-200 dark:border-slate-800 pb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-orange-600 dark:text-orange-400">Studio Lineup</span>
+                    <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-1">Our Games</h1>
+                    <p class="text-slate-600 dark:text-slate-300 mt-2 max-w-2xl">
+                        Explore our upcoming titles currently in active development at Jeki Games.
+                    </p>
+                </div>
+                <span id="games-count-badge" class="self-start sm:self-auto inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800">
+                    <i class="fa-solid fa-hammer text-amber-600 dark:text-amber-400"></i> 2 Titles In Studio Pipeline
+                </span>
+            </div>
+
+            <div id="games-page-list" class="space-y-8">
+                <!-- Game cards rendered dynamically via JavaScript -->
+            </div>
+        </section>
+
+
+        <!-- =========================================================
+             PAGE 3: BOTS (Dynamically Rendered from Saved Bots)
+        ========================================================== -->
+        <section id="page-bots" class="page-view hidden space-y-10">
+            <!-- Page Header -->
+            <div class="border-b border-slate-200 dark:border-slate-800 pb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Community & Automation</span>
+                    <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-1">Jeki Studio Bots</h1>
+                    <p class="text-slate-600 dark:text-slate-300 mt-2 max-w-2xl">
+                        Official Discord utility bots built by Jeki Games to track stats, organize tournaments, and look up game guides. Our bots are currently inactive and <strong>Coming Soon</strong>.
+                    </p>
+                </div>
+                <span id="bots-status-badge" class="self-start sm:self-auto inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800">
+                    <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span> Bots Coming Soon
+                </span>
+            </div>
+
+            <!-- Dynamic Bots Grid -->
+            <div id="bots-page-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Bot cards rendered dynamically via JavaScript -->
+            </div>
+        </section>
+
+
+        <!-- =========================================================
+             PAGE 4: JEKI BULLETINS
+        ========================================================== -->
+        <section id="page-bulletins" class="page-view hidden space-y-8">
+            <!-- Page Header -->
+            <div class="border-b border-slate-200 dark:border-slate-800 pb-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-orange-600 dark:text-orange-400">Devlogs & Patch Notes</span>
+                    <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-1">Jeki Bulletins</h1>
+                    <p class="text-slate-600 dark:text-slate-300 mt-2 max-w-xl">
+                        Stay up to date with official patch notes, balance changes, bot releases, and studio announcements.
+                    </p>
+                </div>
+
+                <!-- Category Filter Buttons -->
+                <div class="flex flex-wrap gap-2" id="bulletin-filters">
+                    <button data-filter="all" class="filter-btn active px-4 py-2 rounded-xl text-xs font-bold bg-orange-500 text-white transition-colors">
+                        All Posts
+                    </button>
+                    <button data-filter="Ego Strikers" class="filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-orange-400 transition-colors">
+                        Ego Strikers
+                    </button>
+                    <button data-filter="Elemental Battlegrounds" class="filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-emerald-400 transition-colors">
+                        Elemental Battlegrounds
+                    </button>
+                    <button data-filter="Studio News" class="filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-slate-400 transition-colors">
+                        Studio News
+                    </button>
+                </div>
+            </div>
+
+            <!-- Bulletins Feed Container (Populated cleanly by JS) -->
+            <div id="bulletins-list" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Cards injected via JavaScript for clean filtering and modal reading -->
+            </div>
+        </section>
+
+
+        <!-- =========================================================
+             PAGE 5: ABOUT US
+        ========================================================== -->
+        <section id="page-about" class="page-view hidden space-y-10">
+            <!-- Page Header -->
+            <div class="border-b border-slate-200 dark:border-slate-800 pb-6">
+                <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Who We Are</span>
+                <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-1">About Jeki Games</h1>
+                <p class="text-slate-600 dark:text-slate-300 mt-2 max-w-2xl">
+                    An independent game development studio focused on creating unique, immersive, and memorable gaming experiences.
+                </p>
+            </div>
+
+            <!-- Studio Story & Mission Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <div class="lg:col-span-7 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm space-y-5">
+                    <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white">Our Story</h2>
+                    <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+                        <strong>Jeki Games</strong> is an independent game development studio focused on creating unique, immersive, and memorable gaming experiences. Our goal is to bring creative ideas to life through passion, teamwork, and dedication, developing games that players can enjoy, explore, and connect with.
+                    </p>
+                    <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+                        Behind every project is a team of developers and creatives working together to turn ideas into reality. From programming and game design to user interfaces, animations, visual effects, and sound design, we aim to make every part of our games feel meaningful and polished.
+                    </p>
+                    <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+                        We believe that great games are built through more than just development. They require creativity, collaboration, dedication, and a willingness to keep improving. We value the people behind our projects just as much as the communities that support them.
+                    </p>
+                    <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+                        As an independent studio, we are constantly learning, growing, and working towards new goals. Every project is another opportunity to improve our skills, explore new ideas, and create experiences worth remembering.
+                    </p>
+
+                    <!-- Core Pillars -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
+                        <div class="p-4 rounded-2xl bg-orange-50 dark:bg-orange-950/40 border border-orange-100 dark:border-orange-900/50">
+                            <i class="fa-solid fa-wand-magic-sparkles text-orange-500 text-xl mb-2"></i>
+                            <h3 class="font-bold text-slate-900 dark:text-white text-sm">Polished Craft</h3>
+                            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">Thoughtful UI, animations, VFX, and sound design in every detail.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-100 dark:border-emerald-900/50">
+                            <i class="fa-solid fa-people-group text-emerald-600 dark:text-emerald-400 text-xl mb-2"></i>
+                            <h3 class="font-bold text-slate-900 dark:text-white text-sm">Teamwork &amp; Community</h3>
+                            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">Valuing the people behind our projects and the players who support them.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+                            <i class="fa-solid fa-seedling text-orange-500 text-xl mb-2"></i>
+                            <h3 class="font-bold text-slate-900 dark:text-white text-sm">Constant Growth</h3>
+                            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">Always learning, exploring new ideas, and leveling up our skills.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Studio Quick Facts & Discord / Email Card -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm">
+                        <h3 class="text-lg font-extrabold text-slate-900 dark:text-white mb-4">Studio Overview</h3>
+                        <dl class="space-y-3 text-sm">
+                            <div class="flex justify-between py-2 border-b border-slate-100 dark:border-slate-800">
+                                <dt class="text-slate-500 dark:text-slate-400 font-medium">Studio Name</dt>
+                                <dd class="font-bold text-slate-900 dark:text-white">Jeki Games</dd>
+                            </div>
+                            <div class="flex justify-between py-2 border-b border-slate-100 dark:border-slate-800">
+                                <dt class="text-slate-500 dark:text-slate-400 font-medium">Flagship Games</dt>
+                                <dd class="font-bold text-orange-600 dark:text-orange-400 text-right">Ego Strikers,<br>Elemental Battlegrounds</dd>
+                            </div>
+                            <div class="flex justify-between py-2 border-b border-slate-100 dark:border-slate-800">
+                                <dt class="text-slate-500 dark:text-slate-400 font-medium">Platforms</dt>
+                                <dd class="font-bold text-slate-900 dark:text-white">PC & Mobile</dd>
+                            </div>
+                            <div class="flex justify-between py-2">
+                                <dt class="text-slate-500 dark:text-slate-400 font-medium">Official Email</dt>
+                                <dd class="font-bold text-emerald-600 dark:text-emerald-400 text-right">
+                                    <a href="mailto:jekigamesofficial@gmail.com" class="hover:underline">jekigamesofficial@gmail.com</a>
+                                </dd>
+                            </div>
+                        </dl>
+                    </div>
+
+                    <!-- Official Discord & Contact Card -->
+                    <div class="bg-gradient-to-br from-orange-500 to-orange-600 rounded-3xl p-6 sm:p-8 text-white shadow-md">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-white/20 text-white mb-3">
+                            <i class="fa-brands fa-discord"></i> Official Community
+                        </span>
+                        <h3 class="text-xl font-extrabold">Join Jeki Games on Discord</h3>
+                        <p class="text-orange-100 text-sm mt-2 leading-relaxed">
+                            Connect with our developers, follow live sneak peeks for <strong>Ego Strikers</strong> and <strong>Elemental Battlegrounds</strong>, or email us directly.
+                        </p>
+
+                        <!-- Official Email Display Box -->
+                        <div class="mt-4 bg-black/15 rounded-2xl px-4 py-3 flex items-center justify-between gap-2 border border-white/15">
+                            <a href="mailto:jekigamesofficial@gmail.com" class="text-xs sm:text-sm font-bold text-white hover:underline truncate">
+                                <i class="fa-solid fa-envelope mr-1.5"></i> jekigamesofficial@gmail.com
+                            </a>
+                            <button type="button" onclick="copyStudioEmail()" class="shrink-0 px-3 py-1.5 rounded-lg bg-white text-orange-600 hover:bg-orange-50 font-bold text-xs transition-colors">
+                                <span id="copy-email-text">Copy</span>
+                            </button>
+                        </div>
+
+                        <div class="mt-4 flex flex-col sm:flex-row gap-3">
+                            <a href="#" target="_blank" rel="noopener noreferrer" class="jeki-discord-link w-full px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition-colors flex items-center justify-center gap-2 shadow-sm">
+                                <i class="fa-brands fa-discord text-base"></i> Join Official Discord Server
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- =========================================================
+             PAGE 6: ADMIN DASHBOARD (#admin) — NO-CODE CONTENT MANAGER
+        ========================================================== -->
+        <section id="page-admin" class="page-view hidden space-y-8">
+            <!-- Admin Lock Screen (Shown when locked) -->
+            <div id="admin-login-box" class="max-w-md mx-auto bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm">
+                <div class="w-12 h-12 rounded-2xl bg-orange-100 dark:bg-orange-950 text-orange-600 dark:text-orange-400 flex items-center justify-center text-xl mb-4">
+                    <i class="fa-solid fa-lock"></i>
+                </div>
+                <h1 class="text-2xl font-extrabold text-slate-900 dark:text-white">Studio Admin Path</h1>
+                <p class="text-sm text-slate-600 dark:text-slate-300 mt-1.5">
+                    Enter your Studio Admin PIN to manage Jeki Bulletins and the Games section without editing code.
+                </p>
+
+                <form id="admin-login-form" class="mt-6 space-y-4">
+                    <div>
+                        <label for="admin-pin-input" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
+                            Admin PIN
+                        </label>
+                        <input id="admin-pin-input" type="password" required placeholder="Enter PIN..."
+                            class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-orange-500 text-sm">
+                    </div>
+                    <p id="admin-login-error" class="hidden text-xs font-semibold text-red-600 dark:text-red-400">
+                        Incorrect PIN. Please try again.
+                    </p>
+                    <button type="submit" class="w-full py-3 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-bold text-sm shadow-sm transition-colors">
+                        Unlock Studio Manager
+                    </button>
+                </form>
+
+                <div class="mt-6 p-3.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-xs text-emerald-800 dark:text-emerald-300">
+                    <strong>Default Studio PIN:</strong> <code class="font-mono bg-white dark:bg-slate-800 px-1.5 py-0.5 rounded border border-emerald-200 dark:border-emerald-700">jeki2026</code>
+                    <span class="block mt-1 text-emerald-700 dark:text-emerald-400">You can change this PIN anytime in Settings & Backup.</span>
+                </div>
+            </div>
+
+            <!-- Admin Control Panel (Shown once unlocked) -->
+            <div id="admin-dashboard-content" class="hidden space-y-6">
+                <!-- Top Bar -->
+                <div class="border-b border-slate-200 dark:border-slate-800 pb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 mb-2">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Admin Unlocked
+                        </span>
+                        <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">Jeki Games Studio Manager</h1>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 mt-1">Edit your Games section, publish Jeki Bulletins, and manage studio backups—no coding required.</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <a href="#games" data-route="games" class="nav-link px-4 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-bold text-xs transition-colors">
+                            <i class="fa-solid fa-gamepad mr-1"></i> View Games
+                        </a>
+                        <a href="#bulletins" data-route="bulletins" class="nav-link px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition-colors">
+                            <i class="fa-solid fa-newspaper mr-1"></i> View Bulletins
+                        </a>
+                        <button onclick="lockAdminPanel()" class="px-4 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 font-bold text-xs transition-colors">
+                            <i class="fa-solid fa-lock mr-1"></i> Lock
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Status Banner for Admin Actions -->
+                <div id="admin-toast" class="hidden p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-200 text-sm font-semibold flex items-center justify-between">
+                    <span id="admin-toast-msg">Saved!</span>
+                    <button onclick="hideAdminToast()" class="text-emerald-700 dark:text-emerald-300 hover:text-emerald-900"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+
+                <!-- Admin Navigation Tabs -->
+                <div class="flex flex-wrap gap-2 bg-white dark:bg-slate-900 p-2 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs" role="tablist">
+                    <button type="button" data-admin-tab="bulletins" onclick="switchAdminTab('bulletins')"
+                        class="admin-tab-btn flex-1 sm:flex-none px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-orange-500 text-white transition-colors">
+                        <i class="fa-solid fa-newspaper mr-1.5"></i> Manage Bulletins
+                    </button>
+                    <button type="button" data-admin-tab="games" onclick="switchAdminTab('games')"
+                        class="admin-tab-btn flex-1 sm:flex-none px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                        <i class="fa-solid fa-gamepad mr-1.5"></i> Manage Games
+                    </button>
+                    <button type="button" data-admin-tab="bots" onclick="switchAdminTab('bots')"
+                        class="admin-tab-btn flex-1 sm:flex-none px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                        <i class="fa-solid fa-robot mr-1.5"></i> Manage Bots
+                    </button>
+                    <button type="button" data-admin-tab="settings" onclick="switchAdminTab('settings')"
+                        class="admin-tab-btn flex-1 sm:flex-none px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                        <i class="fa-solid fa-sliders mr-1.5"></i> Studio Settings & Backup
+                    </button>
+                </div>
+
+                <!-- TAB 1: MANAGE BULLETINS -->
+                <div id="admin-tab-bulletins" class="admin-tab-panel grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    <!-- Left Column: Create / Edit Bulletin Form -->
+                    <div class="lg:col-span-5 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+                        <div class="flex items-center justify-between mb-4">
+                            <h2 id="form-mode-heading" class="text-lg font-extrabold text-slate-900 dark:text-white">Create New Bulletin</h2>
+                            <button id="cancel-edit-btn" type="button" onclick="resetBulletinForm()" class="hidden text-xs font-bold text-slate-500 hover:text-orange-600">
+                                Cancel Edit
+                            </button>
+                        </div>
+
+                        <form id="bulletin-editor-form" class="space-y-4">
+                            <input type="hidden" id="edit-bulletin-id" value="">
+
+                            <div>
+                                <label for="b-title" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Bulletin Title *</label>
+                                <input id="b-title" type="text" required placeholder="e.g., Ego Strikers Alpha Test Signups"
+                                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-orange-500">
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div>
+                                    <label for="b-category" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Category *</label>
+                                    <select id="b-category" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-sm bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-orange-500">
+                                        <option value="Ego Strikers">Ego Strikers</option>
+                                        <option value="Elemental Battlegrounds">Elemental Battlegrounds</option>
+                                        <option value="Studio News">Studio News</option>
+                                        <option value="Bots">Bots</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="b-date" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Publish Date *</label>
+                                    <input id="b-date" type="text" required placeholder="December 6, 2026"
+                                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-orange-500">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="b-summary" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Short Summary *</label>
+                                <textarea id="b-summary" rows="2" required placeholder="Brief 1-2 sentence preview shown on the bulletin card..."
+                                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-orange-500"></textarea>
+                            </div>
+
+                            <div>
+                                <label for="b-fulltext" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Full Devlog / Announcement *</label>
+                                <textarea id="b-fulltext" rows="5" required placeholder="Write the complete bulletin details, patch notes, or progress report..."
+                                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-orange-500"></textarea>
+                            </div>
+
+                            <button type="submit" id="save-bulletin-btn" class="w-full py-3 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-bold text-sm shadow-sm transition-colors">
+                                <i class="fa-solid fa-plus mr-1.5"></i> Publish New Bulletin
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Right Column: Manage Existing Bulletins -->
+                    <div class="lg:col-span-7 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+                        <div class="flex items-center justify-between mb-4">
+                            <h2 class="text-lg font-extrabold text-slate-900 dark:text-white">Published Bulletins (<span id="admin-post-count">0</span>)</h2>
+                            <button type="button" onclick="resetToDefaultBulletins()" class="text-xs font-semibold text-slate-400 hover:text-red-600">
+                                Restore Defaults
+                            </button>
+                        </div>
+                        <div id="admin-bulletins-list" class="space-y-3">
+                            <!-- Editable rows rendered via JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 2: MANAGE GAMES (No percentage slider) -->
+                <div id="admin-tab-games" class="admin-tab-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    <!-- Left Column: Create / Edit Game Form -->
+                    <div class="lg:col-span-6 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+                        <div class="flex items-center justify-between mb-4">
+                            <h2 id="game-form-heading" class="text-lg font-extrabold text-slate-900 dark:text-white">Add New Game</h2>
+                            <button id="cancel-game-edit-btn" type="button" onclick="resetGameForm()" class="hidden text-xs font-bold text-slate-500 hover:text-orange-600">
+                                Cancel Edit
+                            </button>
+                        </div>
+
+                        <form id="game-editor-form" class="space-y-4">
+                            <input type="hidden" id="edit-game-id" value="">
+
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                <div class="sm:col-span-2">
+                                    <label for="g-title" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Game Title *</label>
+                                    <input id="g-title" type="text" required placeholder="e.g., Ego Strikers"
+                                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-orange-500">
+                                </div>
+                                <div>
+                                    <label for="g-icon" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Icon / Emoji *</label>
+                                    <input id="g-icon" type="text" required value="🎮" placeholder="⚽ or 🔥"
+                                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm text-center focus:outline-none focus:ring-2 focus:ring-orange-500">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div>
+                                    <label for="g-genre" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Genre *</label>
+                                    <input id="g-genre" type="text" required placeholder="e.g., Competitive Arcade Soccer"
+                                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-orange-500">
+                                </div>
+                                <div>
+                                    <label for="g-status" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Development Status *</label>
+                                    <select id="g-status" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-sm bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-orange-500">
+                                        <option value="In Development">In Development</option>
+                                        <option value="Pre-Alpha">Pre-Alpha</option>
+                                        <option value="Closed Alpha">Closed Alpha</option>
+                                        <option value="Open Beta">Open Beta</option>
+                                        <option value="Released">Released</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div>
+                                    <label for="g-stage-label" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Build Stage Label</label>
+                                    <input id="g-stage-label" type="text" placeholder="e.g., Pre-Alpha Build"
+                                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-orange-500">
+                                </div>
+                                <div>
+                                    <label for="g-theme" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Card Accent Color *</label>
+                                    <select id="g-theme" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-sm bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-orange-500">
+                                        <option value="orange">Orange (#F97316)</option>
+                                        <option value="green">Emerald Green (#10B981)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="g-short-summary" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Homepage Card Summary *</label>
+                                <textarea id="g-short-summary" rows="2" required placeholder="Brief summary shown on the Homepage..."
+                                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-orange-500"></textarea>
+                            </div>
+
+                            <div>
+                                <label for="g-full-overview" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Full Games Page Description *</label>
+                                <textarea id="g-full-overview" rows="3" required placeholder="Detailed overview shown on the Games page..."
+                                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-orange-500"></textarea>
+                            </div>
+
+                            <div>
+                                <label for="g-milestones" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Milestones (One per line)</label>
+                                <textarea id="g-milestones" rows="3" placeholder="Core Ball Physics&#10;Striker Flow Abilities&#10;3v3 Ranked Lobbies"
+                                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-xs focus:outline-none focus:ring-2 focus:ring-orange-500"></textarea>
+                            </div>
+
+                            <button type="submit" id="save-game-btn" class="w-full py-3 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-bold text-sm shadow-sm transition-colors">
+                                <i class="fa-solid fa-plus mr-1.5"></i> Add Game to Studio Lineup
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Right Column: Manage Existing Games -->
+                    <div class="lg:col-span-6 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+                        <div class="flex items-center justify-between mb-4">
+                            <h2 class="text-lg font-extrabold text-slate-900 dark:text-white">Studio Games (<span id="admin-games-count">0</span>)</h2>
+                            <button type="button" onclick="resetToDefaultGames()" class="text-xs font-semibold text-slate-400 hover:text-red-600">
+                                Restore Defaults
+                            </button>
+                        </div>
+                        <div id="admin-games-list" class="space-y-3">
+                            <!-- Editable game rows rendered via JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 2B: MANAGE BOTS -->
+                <div id="admin-tab-bots" class="admin-tab-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    <!-- Left Column: Create / Edit Bot Form -->
+                    <div class="lg:col-span-5 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+                        <div class="flex items-center justify-between mb-4">
+                            <h2 id="bot-form-heading" class="text-lg font-extrabold text-slate-900 dark:text-white">Add New Bot</h2>
+                            <button id="cancel-bot-edit-btn" type="button" onclick="resetBotForm()" class="hidden text-xs font-bold text-slate-500 hover:text-orange-600">
+                                Cancel Edit
+                            </button>
+                        </div>
+
+                        <form id="bot-editor-form" class="space-y-4">
+                            <input type="hidden" id="edit-bot-id" value="">
+
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                <div class="sm:col-span-2">
+                                    <label for="bot-name" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Bot Name *</label>
+                                    <input id="bot-name" type="text" required placeholder="e.g., StrikerStats Bot"
+                                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-orange-500">
+                                </div>
+                                <div>
+                                    <label for="bot-icon" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Icon / Emoji *</label>
+                                    <input id="bot-icon" type="text" required value="🤖" placeholder="🤖 or 📊"
+                                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm text-center focus:outline-none focus:ring-2 focus:ring-orange-500">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div>
+                                    <label for="bot-subtitle" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Game / Purpose *</label>
+                                    <input id="bot-subtitle" type="text" required placeholder="e.g., For Ego Strikers"
+                                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-orange-500">
+                                </div>
+                                <div>
+                                    <label for="bot-status" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Bot Status *</label>
+                                    <select id="bot-status" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-sm bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-orange-500">
+                                        <option value="Coming Soon">Coming Soon</option>
+                                        <option value="In Development">In Development</option>
+                                        <option value="Online">Online (Active)</option>
+                                        <option value="Maintenance">Maintenance</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div>
+                                    <label for="bot-theme" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Accent Color *</label>
+                                    <select id="bot-theme" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-sm bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-orange-500">
+                                        <option value="orange">Orange (#F97316)</option>
+                                        <option value="green">Emerald Green (#10B981)</option>
+                                        <option value="slate">Slate Neutral</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="bot-invite-url" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Invite URL (Optional)</label>
+                                    <input id="bot-invite-url" type="text" placeholder="Leave blank while Coming Soon"
+                                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-orange-500">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="bot-description" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Bot Description *</label>
+                                <textarea id="bot-description" rows="3" required placeholder="Describe what this bot will do..."
+                                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-orange-500"></textarea>
+                            </div>
+
+                            <div>
+                                <label for="bot-commands" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Planned / Active Commands (One per line) *</label>
+                                <textarea id="bot-commands" rows="3" required placeholder="/striker profile [username]&#10;/striker leaderboard&#10;/scrim create 3v3"
+                                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white font-mono text-xs focus:outline-none focus:ring-2 focus:ring-orange-500"></textarea>
+                            </div>
+
+                            <button type="submit" id="save-bot-btn" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm transition-colors">
+                                <i class="fa-solid fa-plus mr-1.5"></i> Add Bot
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Right Column: Existing Studio Bots Manager -->
+                    <div class="lg:col-span-7 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+                        <div class="flex items-center justify-between mb-4">
+                            <h2 class="text-lg font-extrabold text-slate-900 dark:text-white">Studio Bots (<span id="admin-bots-count">0</span>)</h2>
+                            <button type="button" onclick="resetToDefaultBots()" class="text-xs font-semibold text-slate-400 hover:text-red-600">
+                                Restore Default Bots
+                            </button>
+                        </div>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">
+                            All bots default to <strong>Coming Soon</strong> while inactive. When a bot goes live, click <strong>Edit</strong> and switch its status to <strong>Online (Active)</strong>.
+                        </p>
+                        <div id="admin-bots-list" class="space-y-3">
+                            <!-- Editable bot rows rendered via JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 3: STUDIO SETTINGS & FULL BACKUP -->
+                <div id="admin-tab-settings" class="admin-tab-panel hidden grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Full Studio Backup & Transfer -->
+                    <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-4">
+                        <div class="w-11 h-11 rounded-xl bg-emerald-100 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-database"></i>
+                        </div>
+                        <h2 class="text-lg font-extrabold text-slate-900 dark:text-white">Full Studio Backup (Games, Bots & Bulletins)</h2>
+                        <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Export a complete JSON backup containing all your <strong>Games</strong>, <strong>Bots</strong>, and <strong>Jeki Bulletins</strong>, or import a saved backup file onto another browser or device.
+                        </p>
+                        <div class="flex flex-wrap gap-3 pt-2">
+                            <button type="button" onclick="exportFullStudioJSON()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition-colors">
+                                <i class="fa-solid fa-download mr-1.5"></i> Export Full Studio JSON
+                            </button>
+                            <label class="cursor-pointer px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 font-bold text-xs transition-colors">
+                                <i class="fa-solid fa-upload mr-1.5"></i> Import Backup JSON
+                                <input type="file" id="import-json-input" accept=".json" class="hidden" onchange="importStudioJSON(event)">
+                            </label>
+                        </div>
+                        <div class="pt-4 border-t border-slate-100 dark:border-slate-800">
+                            <button type="button" onclick="resetAllStudioData()" class="text-xs font-bold text-red-600 dark:text-red-400 hover:underline">
+                                Reset Games, Bots & Bulletins to Factory Defaults
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Change Studio Admin PIN -->
+                    <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-4">
+                        <div class="w-11 h-11 rounded-xl bg-orange-100 dark:bg-orange-950 text-orange-600 dark:text-orange-400 flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-key"></i>
+                        </div>
+                        <h2 class="text-lg font-extrabold text-slate-900 dark:text-white">Update Studio Admin PIN</h2>
+                        <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Change the password PIN required to unlock the <code class="font-mono bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">#admin</code> dashboard. Default PIN is <code class="font-mono bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">jeki2026</code>.
+                        </p>
+                        <div class="flex gap-2 pt-2">
+                            <input id="new-pin-input" type="text" placeholder="Enter new PIN (min 4 chars)..."
+                                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-xs focus:outline-none focus:ring-2 focus:ring-orange-500">
+                            <button type="button" onclick="updateStudioPin()" class="shrink-0 px-5 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-bold text-xs transition-colors">
+                                Save PIN
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ================= FOOTER (With Discord Server & Official Email) ================= -->
+    <footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 mt-auto transition-colors">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+            <!-- Top Footer Row: Studio Brand + Discord CTA + Email -->
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4 pb-6 border-b border-slate-100 dark:border-slate-800">
+                <div class="flex items-center gap-3 text-center md:text-left">
+                    <div class="w-9 h-9 rounded-xl bg-orange-500 text-white font-extrabold text-base flex items-center justify-center shrink-0">
+                        J
+                    </div>
+                    <div>
+                        <span class="font-extrabold text-slate-900 dark:text-white text-base block leading-tight">Jeki Games Studio</span>
+                        <span class="text-xs text-slate-500 dark:text-slate-400">Creators of Ego Strikers &amp; Elemental Battlegrounds</span>
+                    </div>
+                </div>
+
+                <!-- Footer Discord & Official Email Actions -->
+                <div class="flex flex-wrap items-center justify-center gap-3">
+                    <a href="mailto:jekigamesofficial@gmail.com" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-orange-50 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 font-bold text-xs transition-colors">
+                        <i class="fa-solid fa-envelope text-orange-500"></i> jekigamesofficial@gmail.com
+                    </a>
+                    <a href="#" target="_blank" rel="noopener noreferrer" class="jeki-discord-link inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-sm transition-colors">
+                        <i class="fa-brands fa-discord text-sm"></i> Join Jeki Games Discord
+                    </a>
+                </div>
+            </div>
+
+            <!-- Bottom Footer Row: Copyright + Quick Navigation Links -->
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+                <span class="text-xs text-slate-500 dark:text-slate-400">&copy; 2026 Jeki Games. All Rights Reserved.</span>
+
+                <div class="flex flex-wrap justify-center items-center gap-4 text-xs font-semibold text-slate-600 dark:text-slate-300">
+                    <a href="#homepage" data-route="homepage" class="nav-link hover:text-orange-600 dark:hover:text-orange-400">Homepage</a>
+                    <a href="#games" data-route="games" class="nav-link hover:text-orange-600 dark:hover:text-orange-400">Games</a>
+                    <a href="#bots" data-route="bots" class="nav-link hover:text-emerald-600 dark:hover:text-emerald-400">Bots</a>
+                    <a href="#bulletins" data-route="bulletins" class="nav-link hover:text-orange-600 dark:hover:text-orange-400">Jeki Bulletins</a>
+                    <a href="#about" data-route="about" class="nav-link hover:text-emerald-600 dark:hover:text-emerald-400">About Us</a>
+                    <span class="text-slate-300 dark:text-slate-700">|</span>
+                    <a href="#admin" data-route="admin" class="nav-link text-slate-400 hover:text-orange-600 dark:hover:text-orange-400 inline-flex items-center gap-1" title="Studio Admin Dashboard">
+                        <i class="fa-solid fa-shield-halved text-[11px]"></i> Admin
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================= REUSABLE CLEAN MODAL DIALOG ================= -->
+    <div id="info-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/70 backdrop-blur-xs p-4" role="dialog" aria-modal="true">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-slate-200 dark:border-slate-800 transform transition-all">
+            <div class="flex items-start justify-between gap-4">
+                <div>
+                    <span id="modal-badge" class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-700 mb-2">
+                        Details
+                    </span>
+                    <h3 id="modal-title" class="text-2xl font-extrabold text-slate-900 dark:text-white">Modal Title</h3>
+                </div>
+                <button onclick="closeModal()" aria-label="Close modal" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 flex items-center justify-center transition-colors">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div id="modal-body" class="mt-4 text-sm text-slate-600 dark:text-slate-300 space-y-3 leading-relaxed">
+                <!-- Dynamic content injected here -->
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex justify-end">
+                <button onclick="closeModal()" class="px-5 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-bold text-sm transition-colors">
+                    Got It
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= APPLICATION JAVASCRIPT ================= -->
+    <script>
+        /**
+         * =========================================================================
+         * JEKI GAMES STUDIO LINKS (INPUT YOUR DISCORD INVITE LINK HERE!)
+         * =========================================================================
+         * Replace 'https://discord.gg/YOUR_INVITE_CODE' below with your real
+         * Jeki Games Discord invite URL. It will automatically apply to both
+         * the Footer button and the About Us page button!
+         */
+        const JEKI_STUDIO_CONFIG = {
+            discordInviteUrl: 'https://discord.gg/YOUR_INVITE_CODE',
+            studioEmail: 'jekigamesofficial@gmail.com'
+        };
+
+        function applyStudioLinks() {
+            document.querySelectorAll('.jeki-discord-link').forEach(link => {
+                link.setAttribute('href', JEKI_STUDIO_CONFIG.discordInviteUrl);
+            });
+        }
+
+        /**
+         * 0. LIGHT / DARK MODE THEME TOGGLE
+         */
+        const STORAGE_KEY_THEME = 'jeki_games_theme_v1';
+
+        function applyTheme(theme) {
+            const isDark = theme === 'dark';
+            document.documentElement.classList.toggle('dark', isDark);
+            document.querySelectorAll('.theme-toggle-icon').forEach(icon => {
+                icon.classList.remove('fa-moon', 'fa-sun');
+                icon.classList.add(isDark ? 'fa-sun' : 'fa-moon');
+            });
+        }
+
+        function initTheme() {
+            const savedTheme = localStorage.getItem(STORAGE_KEY_THEME);
+            if (savedTheme === 'dark' || savedTheme === 'light') {
+                applyTheme(savedTheme);
+            } else {
+                const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+                applyTheme(prefersDark ? 'dark' : 'light');
+            }
+        }
+
+        function toggleTheme() {
+            const isCurrentlyDark = document.documentElement.classList.contains('dark');
+            const nextTheme = isCurrentlyDark ? 'light' : 'dark';
+            localStorage.setItem(STORAGE_KEY_THEME, nextTheme);
+            applyTheme(nextTheme);
+        }
+
+        initTheme();
+
+        /**
+         * 1. STUDIO STORAGE & DEFAULT DATA (GAMES + BOTS + BULLETINS)
+         */
+        const STORAGE_KEY_BULLETINS = 'jeki_games_bulletins_v1';
+        const STORAGE_KEY_GAMES = 'jeki_games_lineup_v1';
+        const STORAGE_KEY_BOTS = 'jeki_games_bots_v1';
+        const STORAGE_KEY_PIN = 'jeki_games_admin_pin_v1';
+        const DEFAULT_PIN = 'jeki2026';
+
+        const defaultGamesData = [
+            {
+                id: 'ego-strikers',
+                title: 'Ego Strikers',
+                icon: '⚽',
+                genre: 'Competitive Arcade Soccer',
+                status: 'In Development',
+                theme: 'orange',
+                stageLabel: 'Pre-Alpha Build',
+                shortSummary: 'High-speed, skill-driven arcade soccer where precision passes, curve shots, and custom Striker Flow abilities decide every match.',
+                fullOverview: 'Ego Strikers is a fast-paced competitive arcade soccer game built around tight ball control, momentum-based dribbling, and signature Striker Flow abilities. Team up in 3v3 or 4v4 matches where individual mechanics and team chemistry rule the pitch.',
+                milestones: [
+                    'Core Ball Physics & Passing',
+                    'Striker Flow Awakening VFX',
+                    '3v3 Matchmaking & Ranked Arenas'
+                ]
+            },
+            {
+                id: 'elemental-battlegrounds',
+                title: 'Elemental Battlegrounds',
+                icon: '🔥',
+                genre: 'Elemental Arena Action',
+                status: 'In Development',
+                theme: 'green',
+                stageLabel: 'Core Combat Prototype',
+                shortSummary: 'Master Fire, Water, Earth, Wind, and rare fusion elements to cast high-impact spells and outplay rivals in destructible arenas.',
+                fullOverview: 'Elemental Battlegrounds is an action-packed arena brawler where players harness primary elements and combine them into devastating fusion magic. Time your counters, chain aerial combos, and dominate dynamic battlegrounds.',
+                milestones: [
+                    '4 Base Elements (Fire, Water, Earth, Wind)',
+                    'Elemental Fusion Combos & VFX',
+                    'Destructible Arena Environments'
+                ]
+            }
+        ];
+
+        const defaultBulletinsData = [
+            {
+                id: 'b_default_1',
+                title: 'Ego Strikers: Pre-Alpha Physics & Striker Flow Devlog',
+                category: 'Ego Strikers',
+                date: 'December 6, 2026',
+                summary: 'We have locked in the core ball curve physics and tested our first three Striker Flow awakening abilities in internal 3v3 scrims.',
+                fullText: 'Hey Strikers! Over the past few weeks, the Jeki Games team has been tuning ball momentum, wall rebounds, and volley responsiveness in Ego Strikers.\n\nOur goal is to make every touch feel crisp and rewarding on both PC and mobile controls. Next up, we are polishing visual effects for Striker Flow awakenings and preparing our first closed community playtest signups.'
+            },
+            {
+                id: 'b_default_2',
+                title: 'Elemental Battlegrounds: Base Elements & Fusion Preview',
+                category: 'Elemental Battlegrounds',
+                date: 'December 2, 2026',
+                summary: 'Take a look at how Fire, Water, Earth, and Wind spells interact in combat and unlock high-tier fusion abilities.',
+                fullText: 'Elemental Battlegrounds combat is centered around fast spell weaving and smart counter-play. Today we completed the core hitboxes and cooldown balancing for our four starter elements: Fire, Water, Earth, and Wind.\n\nPlayers will be able to combine elemental masteries to unlock rare fusion spells with unique movement and area-control effects.'
+            },
+            {
+                id: 'b_default_3',
+                title: 'Welcome to the Official Jeki Games Studio Website!',
+                category: 'Studio News',
+                date: 'November 28, 2026',
+                summary: 'Track development progress for Ego Strikers and Elemental Battlegrounds, preview upcoming bots, and read studio bulletins all in one place.',
+                fullText: 'Welcome to Jeki Games! We built this hub so players and supporters can follow the journey of Ego Strikers and Elemental Battlegrounds from early development to release.\n\nJoin our official Discord server linked in the footer and About Us page to share feedback and stay notified when playtests open!'
+            }
+        ];
+
+        const defaultBotsData = [
+            {
+                id: 'bot-striker',
+                name: 'StrikerStats Bot',
+                icon: '📊',
+                subtitle: 'For Ego Strikers',
+                status: 'Coming Soon',
+                theme: 'orange',
+                inviteUrl: '',
+                description: 'Upcoming companion Discord bot for checking player match history, goal-to-assist ratios, club leaderboards, and 3v3 scrim lobbies.',
+                commands: [
+                    '/striker profile [username]',
+                    '/striker leaderboard',
+                    '/scrim create 3v3'
+                ]
+            },
+            {
+                id: 'bot-elemental',
+                name: 'Elemental Codex Bot',
+                icon: '✨',
+                subtitle: 'For Elemental Battlegrounds',
+                status: 'Coming Soon',
+                theme: 'green',
+                inviteUrl: '',
+                description: 'Upcoming spell encyclopedia for looking up every element, spell cooldown, fusion recipe, and damage multiplier directly in Discord.',
+                commands: [
+                    '/element info [fire|water]',
+                    '/fusion recipe [spell]',
+                    '/arena tierlist'
+                ]
+            },
+            {
+                id: 'bot-guard',
+                name: 'Jeki Guard & Alerts',
+                icon: '🤖',
+                subtitle: 'Studio Community Utility',
+                status: 'Coming Soon',
+                theme: 'slate',
+                inviteUrl: '',
+                description: 'Upcoming studio utility bot that will deliver automatic Jeki Bulletins patch alerts, verify player roles, and support community chats.',
+                commands: [
+                    '/jeki subscribe #news',
+                    '/jeki verify',
+                    '/jeki status'
+                ]
+            }
+        ];
+
+        function loadBots() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY_BOTS);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed)) return parsed;
+                }
+            } catch (e) {
+                console.error('Error loading bots:', e);
+            }
+            return JSON.parse(JSON.stringify(defaultBotsData));
+        }
+
+        function loadGames() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY_GAMES);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed)) return parsed;
+                }
+            } catch (e) {
+                console.error('Error loading games:', e);
+            }
+            return JSON.parse(JSON.stringify(defaultGamesData));
+        }
+
+        function loadBulletins() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY_BULLETINS);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed)) return parsed;
+                }
+            } catch (e) {
+                console.error('Error loading bulletins:', e);
+            }
+            return JSON.parse(JSON.stringify(defaultBulletinsData));
+        }
+
+        let gamesData = loadGames();
+        let botsData = loadBots();
+        let bulletinsData = loadBulletins();
+        let activeBulletinFilter = 'all';
+
+        function saveGames(updatedList) {
+            gamesData = updatedList;
+            localStorage.setItem(STORAGE_KEY_GAMES, JSON.stringify(gamesData));
+            refreshAllGameViews();
+        }
+
+        function saveBots(updatedList) {
+            botsData = updatedList;
+            localStorage.setItem(STORAGE_KEY_BOTS, JSON.stringify(botsData));
+            refreshAllBotViews();
+        }
+
+        function saveBulletins(updatedList) {
+            bulletinsData = updatedList;
+            localStorage.setItem(STORAGE_KEY_BULLETINS, JSON.stringify(bulletinsData));
+            refreshAllBulletinViews();
+        }
+
+        function getStatusPillStyle(status) {
+            if (status === 'Released' || status === 'Open Beta') {
+                return {
+                    wrapper: 'bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800',
+                    dot: 'bg-emerald-500'
+                };
+            }
+            return {
+                wrapper: 'bg-amber-50 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 border-amber-200 dark:border-amber-800',
+                dot: 'bg-amber-500 animate-pulse'
+            };
+        }
+
+        function getCategoryBadgeClass(category) {
+            if (category === 'Ego Strikers') {
+                return 'bg-orange-100 dark:bg-orange-950 text-orange-700 dark:text-orange-300';
+            }
+            if (category === 'Elemental Battlegrounds') {
+                return 'bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300';
+            }
+            return 'bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300';
+        }
+
+        /**
+         * 2. DYNAMIC RENDERING FOR HOMEPAGE & GAMES PAGE (No progress bars/sliders)
+         */
+        function renderHomepageGames() {
+            const container = document.getElementById('home-games-grid');
+            if (!container) return;
+
+            if (gamesData.length === 0) {
+                container.innerHTML = `
+                    <div class="col-span-full bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-8 text-center text-slate-500 dark:text-slate-400">
+                        No games listed yet. Add a title in the Studio Admin dashboard.
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = gamesData.map(game => {
+                const isGreen = game.theme === 'green';
+                const statusStyle = getStatusPillStyle(game.status);
+                const bannerBg = isGreen
+                    ? 'from-emerald-500 to-teal-600'
+                    : 'from-orange-500 to-amber-600';
+                const hoverBorder = isGreen ? 'hover:border-emerald-400' : 'hover:border-orange-400';
+                const accentText = isGreen ? 'text-emerald-600 dark:text-emerald-400' : 'text-orange-600 dark:text-orange-400';
+
+                return `
+                    <a href="#games" data-route="games" class="nav-link group bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/90 dark:border-slate-800 overflow-hidden ${hoverBorder} transition-all flex flex-col justify-between shadow-xs hover:shadow-md">
+                        <div>
+                            <!-- Clean Visual Header -->
+                            <div class="h-36 bg-gradient-to-br ${bannerBg} p-5 flex flex-col justify-between relative">
+                                <div class="flex items-center justify-between">
+                                    <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-black/20 text-white backdrop-blur-xs">
+                                        ${escapeHTML(game.genre)}
+                                    </span>
+                                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/95 text-slate-900 shadow-xs">
+                                        <span class="w-1.5 h-1.5 rounded-full ${statusStyle.dot}"></span> ${escapeHTML(game.status)}
+                                    </span>
+                                </div>
+                                <div class="text-4xl self-center my-auto drop-shadow-sm group-hover:scale-110 transition-transform" aria-hidden="true">
+                                    ${escapeHTML(game.icon || '🎮')}
+                                </div>
+                            </div>
+
+                            <!-- Clean Minimalist Card Body -->
+                            <div class="p-6">
+                                <div class="flex items-center justify-between gap-2">
+                                    <h3 class="text-xl font-extrabold text-slate-900 dark:text-white">${escapeHTML(game.title)}</h3>
+                                    <span class="text-xs font-bold ${accentText} group-hover:translate-x-0.5 transition-transform">
+                                        Details &rarr;
+                                    </span>
+                                </div>
+                                <p class="text-slate-500 dark:text-slate-400 text-sm mt-2 leading-relaxed line-clamp-2">
+                                    ${escapeHTML(game.shortSummary)}
+                                </p>
+                            </div>
+                        </div>
+                    </a>
+                `;
+            }).join('');
+        }
+
+        function renderGamesPage() {
+            const container = document.getElementById('games-page-list');
+            const badgeEl = document.getElementById('games-count-badge');
+            if (!container) return;
+
+            if (badgeEl) {
+                const count = gamesData.length;
+                badgeEl.innerHTML = `<i class="fa-solid fa-hammer text-amber-600 dark:text-amber-400"></i> ${count} ${count === 1 ? 'Title' : 'Titles'} In Studio Pipeline`;
+            }
+
+            if (gamesData.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-10 text-center text-slate-500 dark:text-slate-400">
+                        No games are currently published. Use the <strong>Admin</strong> dashboard to add a game.
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = gamesData.map((game, idx) => {
+                const isGreen = game.theme === 'green';
+                const bannerGradient = isGreen
+                    ? 'from-emerald-600 to-teal-700'
+                    : 'from-orange-500 to-orange-600';
+                const subTextTint = isGreen ? 'text-emerald-100' : 'text-orange-100';
+                const primaryBtn = isGreen
+                    ? 'bg-emerald-600 hover:bg-emerald-700 text-white'
+                    : 'bg-orange-500 hover:bg-orange-600 text-white';
+                const secondaryBtn = isGreen
+                    ? 'bg-orange-50 dark:bg-orange-950/50 hover:bg-orange-100 text-orange-700 dark:text-orange-300 border-orange-200 dark:border-orange-800'
+                    : 'bg-emerald-50 dark:bg-emerald-950/50 hover:bg-emerald-100 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800';
+                const statusStyle = getStatusPillStyle(game.status);
+
+                const milestonesHTML = (game.milestones || []).map((m, mIdx) => {
+                    if (mIdx === 0) {
+                        return `<div class="flex items-center gap-2 text-emerald-700 dark:text-emerald-400 font-semibold"><i class="fa-solid fa-circle-check text-emerald-500"></i> ${escapeHTML(m)}</div>`;
+                    } else if (mIdx === 1) {
+                        return `<div class="flex items-center gap-2 text-orange-700 dark:text-orange-400 font-semibold"><i class="fa-solid fa-spinner fa-spin text-orange-500"></i> ${escapeHTML(m)}</div>`;
+                    }
+                    return `<div class="flex items-center gap-2 text-slate-500 dark:text-slate-400 font-medium"><i class="fa-regular fa-circle"></i> ${escapeHTML(m)}</div>`;
+                }).join('');
+
+                return `
+                    <article class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
+                        <div class="grid grid-cols-1 lg:grid-cols-12">
+                            <!-- Visual Banner Panel -->
+                            <div class="lg:col-span-5 bg-gradient-to-br ${bannerGradient} p-8 flex flex-col justify-between text-white relative overflow-hidden">
+                                <div class="relative z-10 flex items-center justify-between gap-2">
+                                    <span class="px-3 py-1 rounded-full text-xs font-bold bg-white/20 backdrop-blur-sm">
+                                        PROJECT #${idx + 1}
+                                    </span>
+                                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-400 text-slate-900 shadow-sm">
+                                        <span class="w-2 h-2 rounded-full bg-slate-900 animate-pulse"></span> ${escapeHTML(game.status)}
+                                    </span>
+                                </div>
+
+                                <div class="my-8 flex flex-col items-center relative z-10">
+                                    <div class="w-28 h-28 rounded-2xl bg-white/15 backdrop-blur-md border border-white/30 flex items-center justify-center shadow-lg text-5xl">
+                                        ${escapeHTML(game.icon || '🎮')}
+                                    </div>
+                                    <span class="mt-3 text-xs font-bold uppercase tracking-wider ${subTextTint}">Stage: ${escapeHTML(game.stageLabel || game.status)}</span>
+                                </div>
+
+                                <div class="relative z-10">
+                                    <p class="${subTextTint} text-xs font-semibold uppercase tracking-wider">Genre</p>
+                                    <p class="font-bold text-lg">${escapeHTML(game.genre)}</p>
+                                </div>
+                            </div>
+
+                            <!-- Game Details Content -->
+                            <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between">
+                                <div>
+                                    <div class="flex flex-wrap items-center justify-between gap-2">
+                                        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">${escapeHTML(game.title)}</h2>
+                                        <span class="text-xs font-bold px-3 py-1 rounded-lg border ${statusStyle.wrapper}">
+                                            ${escapeHTML(game.status)}
+                                        </span>
+                                    </div>
+
+                                    <p class="mt-4 text-slate-600 dark:text-slate-300 leading-relaxed">
+                                        ${escapeHTML(game.fullOverview)}
+                                    </p>
+
+                                    <!-- Development Focus Areas -->
+                                    <div class="mt-6 bg-slate-50 dark:bg-slate-800/70 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-700/80">
+                                        <div class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">
+                                            Development Focus &amp; Milestones
+                                        </div>
+                                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+                                            ${milestonesHTML}
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Action Buttons -->
+                                <div class="mt-8 pt-5 border-t border-slate-100 dark:border-slate-800 flex flex-wrap gap-3">
+                                    <button onclick="openGameModal('${game.id}')" class="px-6 py-3 rounded-xl ${primaryBtn} font-bold text-sm shadow-sm transition-colors">
+                                        <i class="fa-solid fa-code-branch mr-1.5"></i> Development Overview
+                                    </button>
+                                    <a href="#bulletins" data-route="bulletins" class="nav-link px-5 py-3 rounded-xl border ${secondaryBtn} font-bold text-sm transition-colors">
+                                        <i class="fa-solid fa-newspaper mr-1.5"></i> Follow Devlogs
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function refreshAllGameViews() {
+            renderHomepageGames();
+            renderGamesPage();
+            renderAdminGamesList();
+        }
+
+        /**
+         * 2B. DYNAMIC RENDERING FOR BOTS PAGE (Coming Soon / Active Status)
+         */
+        function renderBotsPage() {
+            const container = document.getElementById('bots-page-grid');
+            const statusBadge = document.getElementById('bots-status-badge');
+            if (!container) return;
+
+            const activeCount = botsData.filter(b => b.status === 'Online').length;
+            if (statusBadge) {
+                if (activeCount > 0) {
+                    statusBadge.className = 'self-start sm:self-auto inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800';
+                    statusBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500"></span> ${activeCount} Bot${activeCount === 1 ? '' : 's'} Online`;
+                } else {
+                    statusBadge.className = 'self-start sm:self-auto inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800';
+                    statusBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span> Bots Coming Soon`;
+                }
+            }
+
+            if (botsData.length === 0) {
+                container.innerHTML = `
+                    <div class="col-span-full bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-8 text-center text-slate-500 dark:text-slate-400">
+                        No studio bots listed yet. Add a bot in the Studio Admin dashboard.
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = botsData.map(bot => {
+                const isOnline = bot.status === 'Online';
+                const isGreen = bot.theme === 'green';
+                const isSlate = bot.theme === 'slate';
+
+                const iconBoxClass = isGreen
+                    ? 'bg-emerald-100 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400'
+                    : isSlate
+                        ? 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200'
+                        : 'bg-orange-100 dark:bg-orange-950 text-orange-600 dark:text-orange-400';
+
+                const subtitleClass = isGreen
+                    ? 'text-emerald-600 dark:text-emerald-400'
+                    : isSlate
+                        ? 'text-slate-500 dark:text-slate-400'
+                        : 'text-orange-600 dark:text-orange-400';
+
+                const pillClass = isOnline
+                    ? 'bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800'
+                    : 'bg-amber-50 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 border-amber-200 dark:border-amber-800';
+
+                const pillDot = isOnline ? 'bg-emerald-500' : 'bg-amber-500 animate-pulse';
+
+                const commandsHTML = (bot.commands || []).map((cmd, idx) => {
+                    const colorClass = idx === 0 ? 'text-orange-400' : idx === 1 ? 'text-emerald-400' : 'text-slate-300';
+                    return `<div class="${colorClass}">${escapeHTML(cmd)}</div>`;
+                }).join('');
+
+                const actionButtonHTML = isOnline
+                    ? `<button onclick="openBotModal('${bot.id}')" class="mt-6 w-full py-3 rounded-xl ${isGreen ? 'bg-emerald-600 hover:bg-emerald-700' : 'bg-orange-500 hover:bg-orange-600'} text-white font-bold text-sm transition-colors">
+                            <i class="fa-brands fa-discord mr-1.5"></i> Add Bot &amp; View Commands
+                       </button>`
+                    : `<button onclick="openBotModal('${bot.id}')" class="mt-6 w-full py-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 font-bold text-sm transition-colors">
+                            <i class="fa-solid fa-clock mr-1.5 text-amber-500"></i> ${escapeHTML(bot.status)} — Preview Commands
+                       </button>`;
+
+                return `
+                    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm flex flex-col justify-between transition-all">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-4">
+                                <div class="w-12 h-12 rounded-xl ${iconBoxClass} flex items-center justify-center text-2xl">
+                                    ${escapeHTML(bot.icon || '🤖')}
+                                </div>
+                                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold border ${pillClass}">
+                                    <span class="w-2 h-2 rounded-full ${pillDot}"></span> ${escapeHTML(bot.status)}
+                                </span>
+                            </div>
+                            <h2 class="text-xl font-extrabold text-slate-900 dark:text-white">${escapeHTML(bot.name)}</h2>
+                            <p class="text-xs font-semibold ${subtitleClass} mt-0.5">${escapeHTML(bot.subtitle)}</p>
+                            <p class="text-sm text-slate-600 dark:text-slate-300 mt-3 leading-relaxed">
+                                ${escapeHTML(bot.description)}
+                            </p>
+
+                            <!-- Planned / Active Commands -->
+                            <div class="mt-4 bg-slate-900 dark:bg-slate-950 text-slate-100 rounded-xl p-3 text-xs font-mono space-y-1.5 border border-slate-800">
+                                <div class="text-[10px] uppercase tracking-wider text-slate-400 font-sans font-bold mb-1">
+                                    ${isOnline ? 'Active Commands' : 'Planned Commands (Inactive)'}
+                                </div>
+                                ${commandsHTML}
+                            </div>
+                        </div>
+
+                        ${actionButtonHTML}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function refreshAllBotViews() {
+            renderBotsPage();
+            renderAdminBotsList();
+        }
+
+        function openBotModal(botId) {
+            const bot = botsData.find(b => b.id === botId);
+            if (!bot) return;
+            const isOnline = bot.status === 'Online';
+            modalBadge.textContent = `${bot.subtitle} • ${bot.status}`;
+            modalBadge.className = `inline-block px-3 py-1 rounded-full text-xs font-bold mb-2 ${isOnline ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}`;
+            modalTitle.textContent = `${bot.icon || '🤖'} ${bot.name}`;
+
+            const commandsList = (bot.commands || [])
+                .map(c => `<div class="font-mono text-xs text-slate-200">${escapeHTML(c)}</div>`)
+                .join('');
+
+            const inviteSection = isOnline && bot.inviteUrl
+                ? `<div class="pt-2">
+                        <a href="${escapeHTML(bot.inviteUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition-colors">
+                            <i class="fa-brands fa-discord"></i> Invite ${escapeHTML(bot.name)} to Discord
+                        </a>
+                   </div>`
+                : `<div class="p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800 text-amber-800 dark:text-amber-300 text-xs font-semibold">
+                        <i class="fa-solid fa-clock mr-1"></i> Status: <strong>${escapeHTML(bot.status)}</strong> — This bot is not active yet. Check back on Jeki Bulletins for launch announcements!
+                   </div>`;
+
+            modalBody.innerHTML = `
+                <p class="leading-relaxed">${escapeHTML(bot.description)}</p>
+                ${inviteSection}
+                ${commandsList ? `
+                    <div class="bg-slate-900 dark:bg-slate-950 p-3.5 rounded-xl border border-slate-800 space-y-1.5">
+                        <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">${isOnline ? 'Available Commands' : 'Planned Commands'}</div>
+                        ${commandsList}
+                    </div>
+                ` : ''}
+            `;
+            modalEl.classList.remove('hidden');
+            modalEl.classList.add('flex');
+        }
+
+        function openGameModal(gameId) {
+            const game = gamesData.find(g => g.id === gameId);
+            if (!game) return;
+            const isGreen = game.theme === 'green';
+            modalBadge.textContent = `${game.genre} • ${game.status}`;
+            modalBadge.className = `inline-block px-3 py-1 rounded-full text-xs font-bold mb-2 ${isGreen ? 'bg-emerald-100 text-emerald-800' : 'bg-orange-100 text-orange-800'}`;
+            modalTitle.textContent = `${game.icon || '🎮'} ${game.title}`;
+
+            const milestonesList = (game.milestones || []).map(m => `<li>• ${escapeHTML(m)}</li>`).join('');
+            modalBody.innerHTML = `
+                <p class="leading-relaxed">${escapeHTML(game.fullOverview)}</p>
+                <div class="p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800 text-amber-800 dark:text-amber-300 text-xs font-semibold">
+                    <i class="fa-solid fa-hammer mr-1"></i> Current Stage: <strong>${escapeHTML(game.stageLabel || game.status)}</strong> (${escapeHTML(game.status)})
+                </div>
+                ${milestonesList ? `
+                    <div class="bg-slate-100 dark:bg-slate-800 p-3.5 rounded-xl text-xs text-slate-700 dark:text-slate-200 space-y-1">
+                        <div class="font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Active Development Focus</div>
+                        <ul class="space-y-1">${milestonesList}</ul>
+                    </div>
+                ` : ''}
+            `;
+            modalEl.classList.remove('hidden');
+            modalEl.classList.add('flex');
+        }
+
+        function openBulletinArticle(bulletinId) {
+            const post = bulletinsData.find(b => b.id === bulletinId);
+            if (!post) return;
+            modalBadge.textContent = `${post.category} • ${post.date}`;
+            modalBadge.className = `inline-block px-3 py-1 rounded-full text-xs font-bold mb-2 ${getCategoryBadgeClass(post.category)}`;
+            modalTitle.textContent = post.title;
+            modalBody.innerHTML = `<p class="text-slate-700 dark:text-slate-200 text-base leading-relaxed whitespace-pre-line">${escapeHTML(post.fullText)}</p>`;
+            modalEl.classList.remove('hidden');
+            modalEl.classList.add('flex');
+        }
+
+        /**
+         * 4. MULTI-PAGE HASH ROUTER (Includes #admin route)
+         */
+        const validRoutes = ['homepage', 'games', 'bots', 'bulletins', 'about', 'admin'];
+
+        function navigateTo(routeName, updateHash = true) {
+            const targetRoute = validRoutes.includes(routeName) ? routeName : 'homepage';
+
+            document.querySelectorAll('.page-view').forEach(section => {
+                section.classList.add('hidden');
+            });
+            const activeSection = document.getElementById(`page-${targetRoute}`);
+            if (activeSection) {
+                activeSection.classList.remove('hidden');
+            }
+
+            // Update Desktop Navigation Active Styling
+            document.querySelectorAll('header nav .nav-link').forEach(link => {
+                const isMatch = link.getAttribute('data-route') === targetRoute;
+                if (isMatch) {
+                    link.classList.add('bg-orange-500', 'text-white', 'shadow-sm');
+                    link.classList.remove('text-slate-600', 'dark:text-slate-300', 'hover:bg-orange-50', 'dark:hover:bg-slate-800', 'hover:text-orange-600');
+                } else {
+                    link.classList.remove('bg-orange-500', 'text-white', 'shadow-sm');
+                    link.classList.add('text-slate-600', 'dark:text-slate-300', 'hover:bg-orange-50', 'dark:hover:bg-slate-800', 'hover:text-orange-600');
+                }
+            });
+
+            // Update Mobile Navigation Active Styling
+            document.querySelectorAll('#mobile-menu .mobile-nav-link').forEach(link => {
+                const isMatch = link.getAttribute('data-route') === targetRoute;
+                if (isMatch) {
+                    link.classList.add('bg-orange-50', 'dark:bg-slate-800', 'text-orange-600', 'dark:text-orange-400');
+                    link.classList.remove('text-slate-700', 'dark:text-slate-200');
+                } else {
+                    link.classList.remove('bg-orange-50', 'dark:bg-slate-800', 'text-orange-600', 'dark:text-orange-400');
+                    link.classList.add('text-slate-700', 'dark:text-slate-200');
+                }
+            });
+
+            // Update Mobile Navigation Active Styling
+            document.querySelectorAll('#mobile-menu .mobile-nav-link').forEach(link => {
+                const isMatch = link.getAttribute('data-route') === targetRoute;
+                if (isMatch) {
+                    link.classList.add('bg-orange-50', 'text-orange-600');
+                    link.classList.remove('text-slate-700');
+                } else {
+                    link.classList.remove('bg-orange-50', 'text-orange-600');
+                    link.classList.add('text-slate-700');
+                }
+            });
+
+            if (updateHash && window.location.hash !== `#${targetRoute}`) {
+                history.pushState(null, '', `#${targetRoute}`);
+            }
+
+            closeMobileMenu();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /**
+         * 4. MOBILE MENU TOGGLE LOGIC
+         */
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+
+        function closeMobileMenu() {
+            mobileMenu.classList.add('hidden');
+            mobileMenuBtn.setAttribute('aria-expanded', 'false');
+            menuIcon.classList.remove('fa-xmark');
+            menuIcon.classList.add('fa-bars');
+        }
+
+        mobileMenuBtn.addEventListener('click', () => {
+            const isHidden = mobileMenu.classList.contains('hidden');
+            if (isHidden) {
+                mobileMenu.classList.remove('hidden');
+                mobileMenuBtn.setAttribute('aria-expanded', 'true');
+                menuIcon.classList.remove('fa-bars');
+                menuIcon.classList.add('fa-xmark');
+            } else {
+                closeMobileMenu();
+            }
+        });
+
+        /**
+         * 5. RENDER & FILTER JEKI BULLETINS + HOMEPAGE TEASER SYNC
+         */
+        function renderBulletins(filterCategory = activeBulletinFilter) {
+            activeBulletinFilter = filterCategory;
+            const container = document.getElementById('bulletins-list');
+            const filtered = filterCategory === 'all'
+                ? bulletinsData
+                : bulletinsData.filter(item => item.category === filterCategory);
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="col-span-full bg-white rounded-2xl border border-slate-200 p-8 text-center text-slate-500">
+                        No bulletins found in this category yet.
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = filtered.map(post => {
+                const badgeClass = getCategoryBadgeClass(post.category);
+                return `
+                    <article class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm flex flex-col justify-between hover:border-orange-300 transition-all">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span class="px-3 py-1 rounded-full text-xs font-bold ${badgeClass}">
+                                    ${escapeHTML(post.category)}
+                                </span>
+                                <span class="text-xs font-medium text-slate-400">${escapeHTML(post.date)}</span>
+                            </div>
+                            <h2 class="text-lg font-extrabold text-slate-900 dark:text-white leading-snug">${escapeHTML(post.title)}</h2>
+                            <p class="text-sm text-slate-600 dark:text-slate-300 mt-2.5 leading-relaxed">${escapeHTML(post.summary)}</p>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800">
+                            <button onclick="openBulletinArticle('${post.id}')" class="text-sm font-bold text-orange-600 dark:text-orange-400 hover:text-orange-700 inline-flex items-center gap-1.5">
+                                Read Full Bulletin <i class="fa-solid fa-arrow-right text-xs"></i>
+                            </button>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function updateHomepageLatestBulletin() {
+            const latest = bulletinsData[0];
+            const badgeEl = document.getElementById('home-latest-badge');
+            const titleEl = document.getElementById('home-latest-title');
+            if (!badgeEl || !titleEl) return;
+
+            if (latest) {
+                badgeEl.textContent = latest.category;
+                titleEl.textContent = latest.title;
+            } else {
+                badgeEl.textContent = 'Latest Bulletin';
+                titleEl.textContent = 'No bulletins published yet';
+            }
+        }
+
+        function refreshAllBulletinViews() {
+            renderBulletins(activeBulletinFilter);
+            updateHomepageLatestBulletin();
+            renderAdminBulletinsList();
+        }
+
+        // Category Filter Click Handlers
+        document.querySelectorAll('#bulletin-filters .filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('#bulletin-filters .filter-btn').forEach(b => {
+                    b.classList.remove('bg-orange-500', 'text-white');
+                    b.classList.add('bg-white', 'dark:bg-slate-900', 'text-slate-700', 'dark:text-slate-200', 'border', 'border-slate-200', 'dark:border-slate-700');
+                });
+                btn.classList.remove('bg-white', 'dark:bg-slate-900', 'text-slate-700', 'dark:text-slate-200', 'border', 'border-slate-200', 'dark:border-slate-700');
+                btn.classList.add('bg-orange-500', 'text-white');
+                renderBulletins(btn.getAttribute('data-filter'));
+            });
+        });
+
+        /**
+         * 7. ADMIN DASHBOARD LOGIC (Tabs, PIN Auth, Bulletins CRUD, Games CRUD, Backup)
+         */
+        let isAdminUnlocked = sessionStorage.getItem('jeki_admin_unlocked') === 'true';
+
+        function switchAdminTab(tabName) {
+            document.querySelectorAll('.admin-tab-panel').forEach(panel => {
+                panel.classList.add('hidden');
+            });
+            const targetPanel = document.getElementById(`admin-tab-${tabName}`);
+            if (targetPanel) {
+                targetPanel.classList.remove('hidden');
+            }
+
+            document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+                const isActive = btn.getAttribute('data-admin-tab') === tabName;
+                if (isActive) {
+                    btn.classList.add('bg-orange-500', 'text-white');
+                    btn.classList.remove('text-slate-600', 'dark:text-slate-300', 'hover:bg-slate-100', 'dark:hover:bg-slate-800');
+                } else {
+                    btn.classList.remove('bg-orange-500', 'text-white');
+                    btn.classList.add('text-slate-600', 'dark:text-slate-300', 'hover:bg-slate-100', 'dark:hover:bg-slate-800');
+                }
+            });
+        }
+
+        function getStoredPin() {
+            return localStorage.getItem(STORAGE_KEY_PIN) || DEFAULT_PIN;
+        }
+
+        function syncAdminLockUI() {
+            const loginBox = document.getElementById('admin-login-box');
+            const dashboard = document.getElementById('admin-dashboard-content');
+            if (isAdminUnlocked) {
+                loginBox.classList.add('hidden');
+                dashboard.classList.remove('hidden');
+                setDefaultDateOnForm();
+                renderAdminBulletinsList();
+                renderAdminGamesList();
+                renderAdminBotsList();
+            } else {
+                loginBox.classList.remove('hidden');
+                dashboard.classList.add('hidden');
+            }
+        }
+
+        document.getElementById('admin-login-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const entered = document.getElementById('admin-pin-input').value.trim();
+            const errEl = document.getElementById('admin-login-error');
+
+            if (entered === getStoredPin()) {
+                isAdminUnlocked = true;
+                sessionStorage.setItem('jeki_admin_unlocked', 'true');
+                errEl.classList.add('hidden');
+                document.getElementById('admin-pin-input').value = '';
+                syncAdminLockUI();
+            } else {
+                errEl.classList.remove('hidden');
+            }
+        });
+
+        function lockAdminPanel() {
+            isAdminUnlocked = false;
+            sessionStorage.removeItem('jeki_admin_unlocked');
+            resetBulletinForm();
+            resetGameForm();
+            resetBotForm();
+            syncAdminLockUI();
+        }
+
+        function showAdminToast(message) {
+            const toast = document.getElementById('admin-toast');
+            document.getElementById('admin-toast-msg').textContent = message;
+            toast.classList.remove('hidden');
+        }
+
+        function hideAdminToast() {
+            document.getElementById('admin-toast').classList.add('hidden');
+        }
+
+        function setDefaultDateOnForm() {
+            const dateInput = document.getElementById('b-date');
+            if (!dateInput.value) {
+                dateInput.value = new Date().toLocaleDateString('en-US', {
+                    month: 'long',
+                    day: 'numeric',
+                    year: 'numeric'
+                });
+            }
+        }
+
+        // Handle Create or Update Bulletin Submit
+        document.getElementById('bulletin-editor-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const editId = document.getElementById('edit-bulletin-id').value;
+            const title = document.getElementById('b-title').value.trim();
+            const category = document.getElementById('b-category').value;
+            const date = document.getElementById('b-date').value.trim();
+            const summary = document.getElementById('b-summary').value.trim();
+            const fullText = document.getElementById('b-fulltext').value.trim();
+
+            if (!title || !summary || !fullText) return;
+
+            if (editId) {
+                // Update existing bulletin
+                const updatedList = bulletinsData.map(item =>
+                    item.id === editId
+                        ? { ...item, title, category, date, summary, fullText }
+                        : item
+                );
+                saveBulletins(updatedList);
+                showAdminToast(`Updated bulletin: "${title}"`);
+            } else {
+                // Prepend new bulletin so it shows up first
+                const newPost = {
+                    id: 'b_' + Date.now(),
+                    title,
+                    category,
+                    date,
+                    summary,
+                    fullText
+                };
+                saveBulletins([newPost, ...bulletinsData]);
+                showAdminToast(`Published new bulletin: "${title}"`);
+            }
+
+            resetBulletinForm();
+        });
+
+        function startEditBulletin(id) {
+            const post = bulletinsData.find(b => b.id === id);
+            if (!post) return;
+
+            document.getElementById('edit-bulletin-id').value = post.id;
+            document.getElementById('b-title').value = post.title;
+            document.getElementById('b-category').value = post.category;
+            document.getElementById('b-date').value = post.date;
+            document.getElementById('b-summary').value = post.summary;
+            document.getElementById('b-fulltext').value = post.fullText;
+
+            document.getElementById('form-mode-heading').textContent = 'Edit Bulletin';
+            document.getElementById('save-bulletin-btn').innerHTML = '<i class="fa-solid fa-check mr-1.5"></i> Save Changes';
+            document.getElementById('cancel-edit-btn').classList.remove('hidden');
+
+            document.getElementById('bulletin-editor-form').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function resetBulletinForm() {
+            document.getElementById('bulletin-editor-form').reset();
+            document.getElementById('edit-bulletin-id').value = '';
+            document.getElementById('form-mode-heading').textContent = 'Create New Bulletin';
+            document.getElementById('save-bulletin-btn').innerHTML = '<i class="fa-solid fa-plus mr-1.5"></i> Publish New Bulletin';
+            document.getElementById('cancel-edit-btn').classList.add('hidden');
+            setDefaultDateOnForm();
+        }
+
+        let pendingDeleteId = null;
+
+        function requestDeleteBulletin(id) {
+            pendingDeleteId = id;
+            renderAdminBulletinsList();
+        }
+
+        function cancelDeleteBulletin() {
+            pendingDeleteId = null;
+            renderAdminBulletinsList();
+        }
+
+        function confirmDeleteBulletin(id) {
+            const target = bulletinsData.find(b => b.id === id);
+            const filtered = bulletinsData.filter(b => b.id !== id);
+            pendingDeleteId = null;
+            if (document.getElementById('edit-bulletin-id').value === id) {
+                resetBulletinForm();
+            }
+            saveBulletins(filtered);
+            if (target) {
+                showAdminToast(`Deleted bulletin: "${target.title}"`);
+            }
+        }
+
+        function renderAdminBulletinsList() {
+            const container = document.getElementById('admin-bulletins-list');
+            const countEl = document.getElementById('admin-post-count');
+            if (!container || !countEl) return;
+
+            countEl.textContent = bulletinsData.length;
+
+            if (bulletinsData.length === 0) {
+                container.innerHTML = `<p class="text-sm text-slate-500 py-4 text-center">No bulletins yet. Use the form to publish your first update!</p>`;
+                return;
+            }
+
+            container.innerHTML = bulletinsData.map(post => {
+                const badgeClass = getCategoryBadgeClass(post.category);
+                const isConfirmingDelete = pendingDeleteId === post.id;
+
+                return `
+                    <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="min-w-0">
+                            <div class="flex flex-wrap items-center gap-2 mb-1">
+                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${badgeClass}">${escapeHTML(post.category)}</span>
+                                <span class="text-xs text-slate-400">${escapeHTML(post.date)}</span>
+                            </div>
+                            <h3 class="font-bold text-slate-900 dark:text-white text-sm truncate">${escapeHTML(post.title)}</h3>
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0">
+                            ${isConfirmingDelete ? `
+                                <span class="text-xs font-bold text-red-600 dark:text-red-400 mr-1">Delete?</span>
+                                <button type="button" onclick="confirmDeleteBulletin('${post.id}')" class="px-3 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white font-bold text-xs">
+                                    Yes
+                                </button>
+                                <button type="button" onclick="cancelDeleteBulletin()" class="px-3 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 text-slate-700 dark:text-slate-200 font-bold text-xs">
+                                    No
+                                </button>
+                            ` : `
+                                <button type="button" onclick="startEditBulletin('${post.id}')" class="px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 hover:bg-orange-50 text-slate-700 dark:text-slate-200 hover:text-orange-600 border border-slate-200 dark:border-slate-700 font-bold text-xs transition-colors">
+                                    <i class="fa-solid fa-pen mr-1"></i> Edit
+                                </button>
+                                <button type="button" onclick="requestDeleteBulletin('${post.id}')" class="px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 hover:bg-red-50 text-slate-700 dark:text-slate-200 hover:text-red-600 border border-slate-200 dark:border-slate-700 font-bold text-xs transition-colors">
+                                    <i class="fa-solid fa-trash mr-1"></i> Delete
+                                </button>
+                            `}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function resetToDefaultBulletins() {
+            saveBulletins(JSON.parse(JSON.stringify(defaultBulletinsData)));
+            resetBulletinForm();
+            showAdminToast('Restored default Jeki Bulletins.');
+        }
+
+        /**
+         * 7B. GAMES ADMIN CRUD (Create, Edit, Delete, Restore — No percentage slider)
+         */
+        document.getElementById('game-editor-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const editId = document.getElementById('edit-game-id').value;
+            const title = document.getElementById('g-title').value.trim();
+            const icon = document.getElementById('g-icon').value.trim() || '🎮';
+            const genre = document.getElementById('g-genre').value.trim();
+            const status = document.getElementById('g-status').value;
+            const theme = document.getElementById('g-theme').value;
+            const stageLabel = document.getElementById('g-stage-label').value.trim();
+            const shortSummary = document.getElementById('g-short-summary').value.trim();
+            const fullOverview = document.getElementById('g-full-overview').value.trim();
+            const milestonesRaw = document.getElementById('g-milestones').value;
+            const milestones = milestonesRaw
+                .split('\n')
+                .map(line => line.trim())
+                .filter(Boolean);
+
+            if (!title || !genre || !shortSummary || !fullOverview) return;
+
+            if (editId) {
+                const updatedGames = gamesData.map(g =>
+                    g.id === editId
+                        ? { ...g, title, icon, genre, status, theme, stageLabel, shortSummary, fullOverview, milestones }
+                        : g
+                );
+                saveGames(updatedGames);
+                showAdminToast(`Updated game: "${title}"`);
+            } else {
+                const newGame = {
+                    id: 'game_' + Date.now(),
+                    title,
+                    icon,
+                    genre,
+                    status,
+                    theme,
+                    stageLabel,
+                    shortSummary,
+                    fullOverview,
+                    milestones
+                };
+                saveGames([...gamesData, newGame]);
+                showAdminToast(`Added new game: "${title}"`);
+            }
+
+            resetGameForm();
+        });
+
+        function startEditGame(id) {
+            const game = gamesData.find(g => g.id === id);
+            if (!game) return;
+
+            document.getElementById('edit-game-id').value = game.id;
+            document.getElementById('g-title').value = game.title;
+            document.getElementById('g-icon').value = game.icon || '🎮';
+            document.getElementById('g-genre').value = game.genre;
+            document.getElementById('g-status').value = game.status;
+            document.getElementById('g-theme').value = game.theme || 'orange';
+            document.getElementById('g-stage-label').value = game.stageLabel || '';
+            document.getElementById('g-short-summary').value = game.shortSummary;
+            document.getElementById('g-full-overview').value = game.fullOverview;
+            document.getElementById('g-milestones').value = (game.milestones || []).join('\n');
+
+            document.getElementById('game-form-heading').textContent = `Editing: ${game.title}`;
+            document.getElementById('save-game-btn').innerHTML = '<i class="fa-solid fa-check mr-1.5"></i> Save Game Changes';
+            document.getElementById('cancel-game-edit-btn').classList.remove('hidden');
+
+            document.getElementById('game-editor-form').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function resetGameForm() {
+            document.getElementById('game-editor-form').reset();
+            document.getElementById('edit-game-id').value = '';
+            document.getElementById('g-icon').value = '🎮';
+            document.getElementById('game-form-heading').textContent = 'Add New Game';
+            document.getElementById('save-game-btn').innerHTML = '<i class="fa-solid fa-plus mr-1.5"></i> Add Game to Studio Lineup';
+            document.getElementById('cancel-game-edit-btn').classList.add('hidden');
+        }
+
+        let pendingDeleteGameId = null;
+
+        function requestDeleteGame(id) {
+            pendingDeleteGameId = id;
+            renderAdminGamesList();
+        }
+
+        function cancelDeleteGame() {
+            pendingDeleteGameId = null;
+            renderAdminGamesList();
+        }
+
+        function confirmDeleteGame(id) {
+            const target = gamesData.find(g => g.id === id);
+            const filtered = gamesData.filter(g => g.id !== id);
+            pendingDeleteGameId = null;
+            if (document.getElementById('edit-game-id').value === id) {
+                resetGameForm();
+            }
+            saveGames(filtered);
+            if (target) {
+                showAdminToast(`Removed game: "${target.title}"`);
+            }
+        }
+
+        function renderAdminGamesList() {
+            const container = document.getElementById('admin-games-list');
+            const countEl = document.getElementById('admin-games-count');
+            if (!container || !countEl) return;
+
+            countEl.textContent = gamesData.length;
+
+            if (gamesData.length === 0) {
+                container.innerHTML = `<p class="text-sm text-slate-500 py-4 text-center">No games in lineup. Use the form to add a game!</p>`;
+                return;
+            }
+
+            container.innerHTML = gamesData.map(game => {
+                const isConfirming = pendingDeleteGameId === game.id;
+
+                return `
+                    <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/60">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div class="min-w-0">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <span class="text-lg">${escapeHTML(game.icon || '🎮')}</span>
+                                    <h3 class="font-extrabold text-slate-900 dark:text-white text-sm truncate">${escapeHTML(game.title)}</h3>
+                                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800">${escapeHTML(game.status)}</span>
+                                </div>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${escapeHTML(game.genre)} &bull; ${escapeHTML(game.stageLabel || game.status)}</p>
+                            </div>
+                            <div class="flex items-center gap-2 shrink-0">
+                                ${isConfirming ? `
+                                    <span class="text-xs font-bold text-red-600 dark:text-red-400 mr-1">Delete?</span>
+                                    <button type="button" onclick="confirmDeleteGame('${game.id}')" class="px-3 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white font-bold text-xs">
+                                        Yes
+                                    </button>
+                                    <button type="button" onclick="cancelDeleteGame()" class="px-3 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 text-slate-700 dark:text-slate-200 font-bold text-xs">
+                                        No
+                                    </button>
+                                ` : `
+                                    <button type="button" onclick="startEditGame('${game.id}')" class="px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 hover:bg-orange-50 text-slate-700 dark:text-slate-200 hover:text-orange-600 border border-slate-200 dark:border-slate-700 font-bold text-xs transition-colors">
+                                        <i class="fa-solid fa-pen mr-1"></i> Edit
+                                    </button>
+                                    <button type="button" onclick="requestDeleteGame('${game.id}')" class="px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 hover:bg-red-50 text-slate-700 dark:text-slate-200 hover:text-red-600 border border-slate-200 dark:border-slate-700 font-bold text-xs transition-colors">
+                                        <i class="fa-solid fa-trash mr-1"></i> Delete
+                                    </button>
+                                `}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function resetToDefaultGames() {
+            saveGames(JSON.parse(JSON.stringify(defaultGamesData)));
+            resetGameForm();
+            showAdminToast('Restored default games (Ego Strikers & Elemental Battlegrounds).');
+        }
+
+        /**
+         * 7B-2. BOTS ADMIN CRUD (Create, Edit, Delete, Restore)
+         */
+        document.getElementById('bot-editor-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const editId = document.getElementById('edit-bot-id').value;
+            const name = document.getElementById('bot-name').value.trim();
+            const icon = document.getElementById('bot-icon').value.trim() || '🤖';
+            const subtitle = document.getElementById('bot-subtitle').value.trim();
+            const status = document.getElementById('bot-status').value;
+            const theme = document.getElementById('bot-theme').value;
+            const inviteUrl = document.getElementById('bot-invite-url').value.trim();
+            const description = document.getElementById('bot-description').value.trim();
+            const commands = document.getElementById('bot-commands').value
+                .split('\n')
+                .map(line => line.trim())
+                .filter(Boolean);
+
+            if (!name || !subtitle || !description) return;
+
+            if (editId) {
+                const updatedBots = botsData.map(b =>
+                    b.id === editId
+                        ? { ...b, name, icon, subtitle, status, theme, inviteUrl, description, commands }
+                        : b
+                );
+                saveBots(updatedBots);
+                showAdminToast(`Updated bot: "${name}" (${status})`);
+            } else {
+                const newBot = {
+                    id: 'bot_' + Date.now(),
+                    name,
+                    icon,
+                    subtitle,
+                    status,
+                    theme,
+                    inviteUrl,
+                    description,
+                    commands
+                };
+                saveBots([...botsData, newBot]);
+                showAdminToast(`Added new bot: "${name}"`);
+            }
+
+            resetBotForm();
+        });
+
+        function startEditBot(id) {
+            const bot = botsData.find(b => b.id === id);
+            if (!bot) return;
+
+            document.getElementById('edit-bot-id').value = bot.id;
+            document.getElementById('bot-name').value = bot.name;
+            document.getElementById('bot-icon').value = bot.icon || '🤖';
+            document.getElementById('bot-subtitle').value = bot.subtitle;
+            document.getElementById('bot-status').value = bot.status;
+            document.getElementById('bot-theme').value = bot.theme || 'orange';
+            document.getElementById('bot-invite-url').value = bot.inviteUrl || '';
+            document.getElementById('bot-description').value = bot.description;
+            document.getElementById('bot-commands').value = (bot.commands || []).join('\n');
+
+            document.getElementById('bot-form-heading').textContent = `Editing: ${bot.name}`;
+            document.getElementById('save-bot-btn').innerHTML = '<i class="fa-solid fa-check mr-1.5"></i> Save Bot Changes';
+            document.getElementById('cancel-bot-edit-btn').classList.remove('hidden');
+
+            document.getElementById('bot-editor-form').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function resetBotForm() {
+            document.getElementById('bot-editor-form').reset();
+            document.getElementById('edit-bot-id').value = '';
+            document.getElementById('bot-icon').value = '🤖';
+            document.getElementById('bot-form-heading').textContent = 'Add New Bot';
+            document.getElementById('save-bot-btn').innerHTML = '<i class="fa-solid fa-plus mr-1.5"></i> Add Bot';
+            document.getElementById('cancel-bot-edit-btn').classList.add('hidden');
+        }
+
+        let pendingDeleteBotId = null;
+
+        function requestDeleteBot(id) {
+            pendingDeleteBotId = id;
+            renderAdminBotsList();
+        }
+
+        function cancelDeleteBot() {
+            pendingDeleteBotId = null;
+            renderAdminBotsList();
+        }
+
+        function confirmDeleteBot(id) {
+            const target = botsData.find(b => b.id === id);
+            const filtered = botsData.filter(b => b.id !== id);
+            pendingDeleteBotId = null;
+            if (document.getElementById('edit-bot-id').value === id) {
+                resetBotForm();
+            }
+            saveBots(filtered);
+            if (target) {
+                showAdminToast(`Removed bot: "${target.name}"`);
+            }
+        }
+
+        function renderAdminBotsList() {
+            const container = document.getElementById('admin-bots-list');
+            const countEl = document.getElementById('admin-bots-count');
+            if (!container || !countEl) return;
+
+            countEl.textContent = botsData.length;
+
+            if (botsData.length === 0) {
+                container.innerHTML = `<p class="text-sm text-slate-500 py-4 text-center">No bots listed. Use the form to add a studio bot!</p>`;
+                return;
+            }
+
+            container.innerHTML = botsData.map(bot => {
+                const isConfirming = pendingDeleteBotId === bot.id;
+                const isOnline = bot.status === 'Online';
+                const statusBadge = isOnline
+                    ? 'bg-emerald-100 text-emerald-800'
+                    : 'bg-amber-100 text-amber-800';
+
+                return `
+                    <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="min-w-0">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="text-lg">${escapeHTML(bot.icon || '🤖')}</span>
+                                <h3 class="font-extrabold text-slate-900 dark:text-white text-sm truncate">${escapeHTML(bot.name)}</h3>
+                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${statusBadge}">${escapeHTML(bot.status)}</span>
+                            </div>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${escapeHTML(bot.subtitle)}</p>
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0">
+                            ${isConfirming ? `
+                                <span class="text-xs font-bold text-red-600 dark:text-red-400 mr-1">Delete?</span>
+                                <button type="button" onclick="confirmDeleteBot('${bot.id}')" class="px-3 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white font-bold text-xs">
+                                    Yes
+                                </button>
+                                <button type="button" onclick="cancelDeleteBot()" class="px-3 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 text-slate-700 dark:text-slate-200 font-bold text-xs">
+                                    No
+                                </button>
+                            ` : `
+                                <button type="button" onclick="startEditBot('${bot.id}')" class="px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 hover:bg-orange-50 text-slate-700 dark:text-slate-200 hover:text-orange-600 border border-slate-200 dark:border-slate-700 font-bold text-xs transition-colors">
+                                    <i class="fa-solid fa-pen mr-1"></i> Edit
+                                </button>
+                                <button type="button" onclick="requestDeleteBot('${bot.id}')" class="px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 hover:bg-red-50 text-slate-700 dark:text-slate-200 hover:text-red-600 border border-slate-200 dark:border-slate-700 font-bold text-xs transition-colors">
+                                    <i class="fa-solid fa-trash mr-1"></i> Delete
+                                </button>
+                            `}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function resetToDefaultBots() {
+            saveBots(JSON.parse(JSON.stringify(defaultBotsData)));
+            resetBotForm();
+            showAdminToast('Restored default Studio Bots (Coming Soon).');
+        }
+
+        /**
+         * 7C. FULL STUDIO EXPORT / IMPORT / RESET
+         */
+        function exportFullStudioJSON() {
+            const payload = {
+                studio: 'Jeki Games',
+                exportedAt: new Date().toISOString(),
+                games: gamesData,
+                bots: botsData,
+                bulletins: bulletinsData
+            };
+            const dataStr = 'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(payload, null, 2));
+            const downloadAnchor = document.createElement('a');
+            downloadAnchor.setAttribute('href', dataStr);
+            downloadAnchor.setAttribute('download', 'jeki-games-studio-backup.json');
+            document.body.appendChild(downloadAnchor);
+            downloadAnchor.click();
+            downloadAnchor.remove();
+            showAdminToast('Exported jeki-games-studio-backup.json');
+        }
+
+        function importStudioJSON(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const imported = JSON.parse(e.target.result);
+                    if (Array.isArray(imported)) {
+                        // Backwards-compatible with bulletin-only JSON arrays
+                        saveBulletins(imported);
+                        showAdminToast(`Imported ${imported.length} bulletins successfully!`);
+                    } else if (imported && typeof imported === 'object') {
+                        let msgParts = [];
+                        if (Array.isArray(imported.games)) {
+                            saveGames(imported.games);
+                            msgParts.push(`${imported.games.length} games`);
+                        }
+                        if (Array.isArray(imported.bots)) {
+                            saveBots(imported.bots);
+                            msgParts.push(`${imported.bots.length} bots`);
+                        }
+                        if (Array.isArray(imported.bulletins)) {
+                            saveBulletins(imported.bulletins);
+                            msgParts.push(`${imported.bulletins.length} bulletins`);
+                        }
+                        showAdminToast(msgParts.length ? `Imported ${msgParts.join(', ')}!` : 'No valid studio data found in JSON.');
+                    } else {
+                        showAdminToast('Invalid JSON format.');
+                    }
+                } catch (err) {
+                    showAdminToast('Error reading JSON file.');
+                }
+                event.target.value = '';
+            };
+            reader.readAsText(file);
+        }
+
+        function resetAllStudioData() {
+            resetToDefaultGames();
+            resetToDefaultBots();
+            resetToDefaultBulletins();
+            showAdminToast('Games, Bots, and Jeki Bulletins restored to factory defaults.');
+        }
+
+        function importStudioJSON(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const imported = JSON.parse(e.target.result);
+                    if (Array.isArray(imported)) {
+                        // Backwards-compatible with bulletin-only JSON arrays
+                        saveBulletins(imported);
+                        showAdminToast(`Imported ${imported.length} bulletins successfully!`);
+                    } else if (imported && typeof imported === 'object') {
+                        let msgParts = [];
+                        if (Array.isArray(imported.games)) {
+                            saveGames(imported.games);
+                            msgParts.push(`${imported.games.length} games`);
+                        }
+                        if (Array.isArray(imported.bulletins)) {
+                            saveBulletins(imported.bulletins);
+                            msgParts.push(`${imported.bulletins.length} bulletins`);
+                        }
+                        showAdminToast(msgParts.length ? `Imported ${msgParts.join(' and ')}!` : 'No valid studio data found in JSON.');
+                    } else {
+                        showAdminToast('Invalid JSON format.');
+                    }
+                } catch (err) {
+                    showAdminToast('Error reading JSON file.');
+                }
+                event.target.value = '';
+            };
+            reader.readAsText(file);
+        }
+
+        function resetAllStudioData() {
+            resetToDefaultGames();
+            resetToDefaultBulletins();
+            showAdminToast('All Games and Jeki Bulletins restored to factory defaults.');
+        }
+
+        function updateStudioPin() {
+            const newPin = document.getElementById('new-pin-input').value.trim();
+            if (newPin.length < 4) {
+                showAdminToast('Please choose a PIN with at least 4 characters.');
+                return;
+            }
+            localStorage.setItem(STORAGE_KEY_PIN, newPin);
+            document.getElementById('new-pin-input').value = '';
+            showAdminToast('Studio Admin PIN updated successfully!');
+        }
+
+        function escapeHTML(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        /**
+         * 7. MODAL HELPERS
+         */
+        const modalEl = document.getElementById('info-modal');
+        const modalBadge = document.getElementById('modal-badge');
+        const modalTitle = document.getElementById('modal-title');
+        const modalBody = document.getElementById('modal-body');
+
+        function openModal(key) {
+            const data = modalDetails[key];
+            if (!data) return;
+            modalBadge.textContent = data.badge;
+            modalBadge.className = `inline-block px-3 py-1 rounded-full text-xs font-bold mb-2 ${data.badgeClass}`;
+            modalTitle.textContent = data.title;
+            modalBody.innerHTML = data.body;
+            modalEl.classList.remove('hidden');
+            modalEl.classList.add('flex');
+        }
+
+        function openBulletinArticle(bulletinId) {
+            const post = bulletinsData.find(b => b.id === bulletinId);
+            if (!post) return;
+            modalBadge.textContent = `${post.category} • ${post.date}`;
+            modalBadge.className = `inline-block px-3 py-1 rounded-full text-xs font-bold mb-2 ${getCategoryBadgeClass(post.category)}`;
+            modalTitle.textContent = post.title;
+            modalBody.innerHTML = `<p class="text-slate-700 text-base leading-relaxed whitespace-pre-line">${escapeHTML(post.fullText)}</p>`;
+            modalEl.classList.remove('hidden');
+            modalEl.classList.add('flex');
+        }
+
+        function closeModal() {
+            modalEl.classList.add('hidden');
+            modalEl.classList.remove('flex');
+        }
+
+        modalEl.addEventListener('click', (e) => {
+            if (e.target === modalEl) closeModal();
+        });
+
+        /**
+         * 8. CLIPBOARD HELPER FOR ABOUT US CONTACT BUTTON
+         */
+        function copyStudioEmail() {
+            const email = JEKI_STUDIO_CONFIG.studioEmail;
+            const tempInput = document.createElement('input');
+            tempInput.value = email;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            const label = document.getElementById('copy-email-text');
+            if (label) {
+                label.textContent = 'Copied!';
+                setTimeout(() => {
+                    label.textContent = 'Copy';
+                }, 2500);
+            }
+        }
+
+        /**
+         * 9. INITIALIZATION & NAVIGATION EVENT LISTENERS
+         */
+        document.addEventListener('click', (e) => {
+            const link = e.target.closest('[data-route]');
+            if (link) {
+                e.preventDefault();
+                const route = link.getAttribute('data-route');
+                navigateTo(route, true);
+            }
+        });
+
+        window.addEventListener('hashchange', () => {
+            const currentHash = window.location.hash.replace('#', '');
+            navigateTo(currentHash || 'homepage', false);
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            applyStudioLinks();
+            refreshAllGameViews();
+            refreshAllBotViews();
+            refreshAllBulletinViews();
+            syncAdminLockUI();
+            const initialRoute = window.location.hash.replace('#', '') || 'homepage';
+            navigateTo(initialRoute, false);
+        });
+    </script>
+</body>
+</html>
