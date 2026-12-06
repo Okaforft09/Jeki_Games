@@ -21,12 +21,12 @@
         }
 
         html.light-theme {
-            --bg-main: #F4F5F7;
-            --bg-card: #FFFFFF;
-            --fg-main: #09090B;
-            --fg-muted: #52525B;
-            --border-sharp: rgba(9, 9, 11, 0.22);
-            --grid-line: rgba(9, 9, 11, 0.06);
+            --bg-main: #E2E6EC;
+            --bg-card: #EDF0F5;
+            --fg-main: #0D1015;
+            --fg-muted: #475569;
+            --border-sharp: rgba(13, 16, 21, 0.28);
+            --grid-line: rgba(13, 16, 21, 0.08);
         }
 
         body {
@@ -69,8 +69,16 @@
         }
 
         @keyframes pulseGlowLight {
-            0%, 100% { opacity: 1; text-shadow: 0 0 18px rgba(0, 0, 0, 0.15); }
-            50% { opacity: 0.55; text-shadow: none; }
+            0%, 100% {
+                opacity: 1;
+                color: #0D1015;
+                text-shadow: 0 0 18px rgba(13, 16, 21, 0.35), 0 0 2px rgba(13, 16, 21, 0.5);
+            }
+            50% {
+                opacity: 0.32;
+                color: #475569;
+                text-shadow: none;
+            }
         }
 
         .coming-soon-glow {
@@ -79,6 +87,10 @@
 
         .scanline-bar {
             animation: scanSweep 3.5s linear infinite;
+        }
+
+        html.light-theme .scanline-bar {
+            background: linear-gradient(to bottom, transparent, rgba(13, 16, 21, 0.16), transparent) !important;
         }
 
         @keyframes dotBlink {
@@ -91,52 +103,52 @@
         .dot-2 { animation: dotBlink 1.5s infinite 0.3s; }
         .dot-3 { animation: dotBlink 1.5s infinite 0.6s; }
 
-        /* Light Mode Overrides for High Readability */
+        /* Light Mode Overrides for High Readability & Soft Contrast */
         html.light-theme header,
         html.light-theme footer,
         html.light-theme #mobile-menu {
-            background-color: rgba(255, 255, 255, 0.96) !important;
-            border-color: rgba(9, 9, 11, 0.2) !important;
+            background-color: rgba(226, 230, 236, 0.94) !important;
+            border-color: rgba(13, 16, 21, 0.25) !important;
         }
 
         html.light-theme .bg-\[\#0A0A0E\],
         html.light-theme .bg-black\/60,
         html.light-theme .bg-black\/40 {
-            background-color: #FFFFFF !important;
+            background-color: #EDF0F5 !important;
         }
 
         html.light-theme .bg-black {
-            background-color: #F4F5F7 !important;
+            background-color: #DCE1E9 !important;
         }
 
         html.light-theme .text-white {
-            color: #09090B !important;
+            color: #0D1015 !important;
         }
 
         html.light-theme .text-neutral-300,
         html.light-theme .text-neutral-400,
         html.light-theme .text-neutral-500 {
-            color: #52525B !important;
+            color: #475569 !important;
         }
 
         html.light-theme .border-white\/20,
         html.light-theme .border-white\/15,
         html.light-theme .border-white\/25,
         html.light-theme .border-white {
-            border-color: rgba(9, 9, 11, 0.22) !important;
+            border-color: rgba(13, 16, 21, 0.28) !important;
         }
 
         html.light-theme .bg-white.text-black {
-            background-color: #09090B !important;
-            color: #FFFFFF !important;
+            background-color: #0D1015 !important;
+            color: #EDF0F5 !important;
         }
 
         html.light-theme input,
         html.light-theme select,
         html.light-theme textarea {
-            background-color: #F9FAFB !important;
-            color: #09090B !important;
-            border-color: rgba(9, 9, 11, 0.25) !important;
+            background-color: #E2E6EC !important;
+            color: #0D1015 !important;
+            border-color: rgba(13, 16, 21, 0.3) !important;
         }
 
         .page-view {
