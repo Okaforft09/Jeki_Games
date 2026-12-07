@@ -125,6 +125,7 @@
             color: #0D1015 !important;
         }
 
+        html.light-theme .text-neutral-200,
         html.light-theme .text-neutral-300,
         html.light-theme .text-neutral-400,
         html.light-theme .text-neutral-500 {
@@ -134,6 +135,7 @@
         html.light-theme .border-white\/20,
         html.light-theme .border-white\/15,
         html.light-theme .border-white\/25,
+        html.light-theme .border-white\/30,
         html.light-theme .border-white {
             border-color: rgba(13, 16, 21, 0.28) !important;
         }
@@ -257,7 +259,7 @@
                 <h1 class="text-4xl sm:text-6xl font-bold uppercase tracking-tight text-white mt-2">GAMES</h1>
             </div>
 
-            <!-- Two Stacked Big Rectangles (No Leaks/Milestones) -->
+            <!-- Two Stacked Big Rectangles -->
             <div id="games-page-stack" class="max-w-4xl mx-auto space-y-6"></div>
         </section>
 
@@ -282,7 +284,7 @@
         </section>
 
         <!-- =============================================================== -->
-        <!-- PAGE 4: JEKI BULLETINS (ANIMATED COMING SOON...)                -->
+        <!-- PAGE 4: JEKI BULLETINS (COMING SOON ONLY)                       -->
         <!-- =============================================================== -->
         <section id="page-bulletins" class="page-view hidden">
             <div class="max-w-4xl mx-auto">
@@ -293,12 +295,18 @@
 
                 <div class="relative overflow-hidden border border-white/25 bg-[#0A0A0E] py-24 sm:py-32 px-6 text-center sharp-cut">
                     <div class="scanline-bar pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-transparent via-white/10 to-transparent"></div>
-                    <p class="text-sm font-mono uppercase tracking-[0.35em] text-neutral-400 mb-4">EGO STRIKERS &amp; ELEMENTAL BATTLEGROUNDS ARCHIVES</p>
                     <h2 class="coming-soon-glow text-4xl sm:text-6xl font-mono font-bold uppercase tracking-[0.18em] text-white">
                         COMING SOON<span class="dot-1">.</span><span class="dot-2">.</span><span class="dot-3">.</span>
                     </h2>
                 </div>
             </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- PAGE 4B: FULL-PAGE BULLETIN READER (#bulletin/<id> - ADMIN PREVIEW) -->
+        <!-- =============================================================== -->
+        <section id="page-bulletin-detail" class="page-view hidden">
+            <div id="bulletin-detail-container" class="max-w-4xl mx-auto space-y-8"></div>
         </section>
 
         <!-- =============================================================== -->
@@ -524,7 +532,7 @@
 
                                 <div>
                                     <label for="bulletin-body" class="block text-[11px] font-mono font-bold uppercase text-neutral-400 mb-1">Article Content</label>
-                                    <textarea id="bulletin-body" rows="5" required placeholder="Write the full bulletin edition..." class="w-full px-3 py-2 bg-black border border-white/25 text-sm text-white focus:outline-none focus:border-white"></textarea>
+                                    <textarea id="bulletin-body" rows="6" required placeholder="Write the full bulletin edition..." class="w-full px-3 py-2 bg-black border border-white/25 text-sm text-white focus:outline-none focus:border-white"></textarea>
                                 </div>
 
                                 <button type="submit" id="save-bulletin-btn" class="w-full py-3 bg-white text-black hover:bg-neutral-200 font-mono text-xs font-bold uppercase tracking-widest sharp-cut-sm transition-colors">
@@ -694,7 +702,7 @@
             supabaseAnonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlreXF6anF3eGN3bGh2anN1aGNmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1ODA2MDQsImV4cCI6MjExMjE1NjYwNH0.LsT5WYcMaUIQzjflta2Mlpk1guoIVtj5O-ZVP2ynqGA'
         };
 
-        const validRoutes = ['homepage', 'games', 'bots', 'bulletins', 'team', 'about', 'admin'];
+        const validRoutes = ['homepage', 'games', 'bots', 'bulletins', 'bulletin-detail', 'team', 'about', 'admin'];
         const STORAGE_KEY_GAMES = 'jeki_games_list_v4';
         const STORAGE_KEY_BULLETINS = 'jeki_bulletins_list_v4';
         const STORAGE_KEY_BOTS = 'jeki_bots_list_v4';
@@ -840,7 +848,7 @@
                 issue: 1,
                 headline: 'Ego Strikers Bulletin #1 — Foundation & Pitch Physics',
                 date: 'Dec 06, 2026',
-                body: 'Welcome to the first official Ego Strikers bulletin. Our engineering team is focused on responsive ball physics, crisp movement mechanics, and high-tempo stadium flow.'
+                body: 'Welcome to the first official Ego Strikers bulletin.\n\nOur engineering team is focused on responsive ball physics, crisp movement mechanics, and high-tempo stadium flow.'
             },
             {
                 id: 'eb-b1',
@@ -848,7 +856,7 @@
                 issue: 1,
                 headline: 'Elemental Battlegrounds Bulletin #1 — Combat Architecture',
                 date: 'Dec 06, 2026',
-                body: 'Welcome to Elemental Battlegrounds Bulletin #1. We are crafting elemental combat systems, visual effects, and arena environments built for competitive mastery.'
+                body: 'Welcome to Elemental Battlegrounds Bulletin #1.\n\nWe are crafting elemental combat systems, visual effects, and arena environments built for competitive mastery.'
             }
         ];
 
@@ -930,6 +938,10 @@
                 .replace(/'/g, '&#39;');
         }
 
+        function formatSeriesLabel(series) {
+            return series === 'elemental-battlegrounds' ? 'ELEMENTAL BATTLEGROUNDS' : 'EGO STRIKERS';
+        }
+
         // =========================================================================
         // RENDER GAMES (TWO STACKED RECTANGLES ON HOMEPAGE & GAMES PAGE)
         // =========================================================================
@@ -958,6 +970,83 @@
             if (homeStack) homeStack.innerHTML = html;
             if (gamesStack) gamesStack.innerHTML = html;
             renderAdminGamesList();
+        }
+
+        // =========================================================================
+        // FULL-PAGE BULLETIN READER (ADMIN PREVIEW ROUTE)
+        // =========================================================================
+        function openBulletinPage(id, pushHistory = true) {
+            const container = document.getElementById('bulletin-detail-container');
+            if (!container) return;
+
+            const sortedAll = [...bulletinsData].sort((a, b) => (b.issue || 1) - (a.issue || 1));
+            const currentIndex = sortedAll.findIndex(item => item.id === id);
+            const item = currentIndex !== -1 ? sortedAll[currentIndex] : sortedAll[0];
+
+            if (!item) {
+                navigateTo('bulletins');
+                return;
+            }
+
+            const seriesLabel = formatSeriesLabel(item.series);
+            const paragraphs = String(item.body || '')
+                .split(/\n+/)
+                .map(p => p.trim())
+                .filter(Boolean)
+                .map(p => `<p>${escapeHTML(p)}</p>`)
+                .join('');
+
+            container.innerHTML = `
+                <div class="flex flex-wrap items-center justify-between gap-4 border-b border-white/20 pb-5">
+                    <button type="button" onclick="navigateTo('bulletins')" class="px-5 py-2.5 border border-white/30 hover:border-white text-xs sm:text-sm font-mono font-bold uppercase tracking-wider text-white sharp-cut-sm transition-colors">
+                        &larr; BACK TO JEKI BULLETINS
+                    </button>
+                    <span class="text-xs sm:text-sm font-mono uppercase tracking-[0.2em] text-neutral-400">
+                        JEKI GAMES DISPATCH // ISSUE #${item.issue || 1}
+                    </span>
+                </div>
+
+                <article class="border border-white/25 bg-[#0A0A0E] p-7 sm:p-12 sharp-cut space-y-8">
+                    <header class="space-y-4 border-b border-white/15 pb-7">
+                        <div class="flex flex-wrap items-center gap-3">
+                            <span class="px-3.5 py-1.5 bg-white text-black font-mono text-xs sm:text-sm font-bold uppercase tracking-widest">
+                                ${seriesLabel} // BULLETIN #${item.issue || 1}
+                            </span>
+                            <span class="text-sm font-mono uppercase text-neutral-400">
+                                PUBLISHED ${escapeHTML(item.date)}
+                            </span>
+                        </div>
+                        <h1 class="text-3xl sm:text-5xl font-bold text-white leading-tight">
+                            ${escapeHTML(item.headline)}
+                        </h1>
+                    </header>
+
+                    <div class="space-y-6 text-base sm:text-lg text-neutral-200 leading-relaxed">
+                        ${paragraphs}
+                    </div>
+                </article>
+            `;
+
+            document.querySelectorAll('.page-view').forEach(section => section.classList.add('hidden'));
+            const detailSection = document.getElementById('page-bulletin-detail');
+            if (detailSection) detailSection.classList.remove('hidden');
+
+            document.querySelectorAll('.nav-link').forEach(link => {
+                const isMatch = link.getAttribute('data-nav') === 'bulletins';
+                if (isMatch) {
+                    link.classList.add('text-white', 'underline', 'underline-offset-8');
+                    link.classList.remove('text-neutral-400');
+                } else {
+                    link.classList.remove('text-white', 'underline', 'underline-offset-8');
+                    link.classList.add('text-neutral-400');
+                }
+            });
+
+            const targetHash = '#bulletin/' + encodeURIComponent(item.id);
+            if (pushHistory && window.location.hash !== targetHash) {
+                history.pushState(null, '', targetHash);
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         // =========================================================================
@@ -1112,7 +1201,7 @@
 
             const sorted = [...bulletinsData].sort((a, b) => (b.issue || 1) - (a.issue || 1));
             container.innerHTML = sorted.map(b => {
-                const seriesLabel = b.series === 'elemental-battlegrounds' ? 'ELEMENTAL BATTLEGROUNDS' : 'EGO STRIKERS';
+                const seriesLabel = formatSeriesLabel(b.series);
                 return `
                     <div class="border border-white/15 bg-black/60 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <div>
@@ -1123,6 +1212,7 @@
                             <h3 class="text-sm font-bold text-white">${escapeHTML(b.headline)}</h3>
                         </div>
                         <div class="flex items-center gap-2 shrink-0">
+                            <button type="button" onclick="openBulletinPage('${escapeHTML(b.id)}')" class="px-3 py-1.5 border border-white/25 text-xs font-mono text-white hover:border-white">Preview</button>
                             <button type="button" onclick="editBulletin('${escapeHTML(b.id)}')" class="px-3 py-1.5 border border-white/25 text-xs font-mono text-white hover:border-white">Edit</button>
                             <button type="button" onclick="deleteBulletin('${escapeHTML(b.id)}')" class="px-3 py-1.5 border border-red-500/40 text-xs font-mono text-red-400 hover:border-red-400">Delete</button>
                         </div>
@@ -1390,7 +1480,13 @@
             if (menu) menu.classList.toggle('hidden');
         }
 
-        function navigateTo(routeId) {
+        function navigateTo(routeId, pushHistory = true) {
+            if (routeId && routeId.startsWith('bulletin/')) {
+                const bulletinId = decodeURIComponent(routeId.slice('bulletin/'.length));
+                openBulletinPage(bulletinId, pushHistory);
+                return;
+            }
+
             const target = validRoutes.includes(routeId) ? routeId : 'homepage';
 
             document.querySelectorAll('.page-view').forEach(section => {
@@ -1412,7 +1508,7 @@
             });
 
             if (target === 'admin') syncAdminUIState();
-            if (window.location.hash !== '#' + target) {
+            if (pushHistory && window.location.hash !== '#' + target) {
                 history.pushState(null, '', '#' + target);
             }
             window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1450,7 +1546,7 @@
 
         window.addEventListener('popstate', () => {
             const hash = window.location.hash.replace('#', '');
-            navigateTo(validRoutes.includes(hash) ? hash : 'homepage');
+            navigateTo(hash || 'homepage', false);
         });
 
         window.addEventListener('DOMContentLoaded', () => {
@@ -1469,7 +1565,7 @@
             hydrateFromSupabase();
 
             const initialHash = window.location.hash.replace('#', '');
-            navigateTo(validRoutes.includes(initialHash) ? initialHash : 'homepage');
+            navigateTo(initialHash || 'homepage', false);
         });
     </script>
 </body>
