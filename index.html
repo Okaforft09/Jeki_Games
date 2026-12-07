@@ -179,22 +179,69 @@
 
                 <!-- Desktop Nav Links -->
                 <nav class="hidden md:flex items-center gap-2" aria-label="Primary Navigation">
-                    <a href="#homepage" onclick="navigateTo('homepage'); return false;" data-nav="homepage" class="nav-link px-3 py-2 text-sm font-mono font-bold uppercase tracking-wider text-neutral-400 hover:text-white transition-colors">Homepage</a>
-                    <a href="#games" onclick="navigateTo('games'); return false;" data-nav="games" class="nav-link px-3 py-2 text-sm font-mono font-bold uppercase tracking-wider text-neutral-400 hover:text-white transition-colors">Games</a>
-                    <a href="#bots" onclick="navigateTo('bots'); return false;" data-nav="bots" class="nav-link px-3 py-2 text-sm font-mono font-bold uppercase tracking-wider text-neutral-400 hover:text-white transition-colors">Bots</a>
-                    <a href="#bulletins" onclick="navigateTo('bulletins'); return false;" data-nav="bulletins" class="nav-link px-3 py-2 text-sm font-mono font-bold uppercase tracking-wider text-neutral-400 hover:text-white transition-colors">Jeki Bulletins</a>
-                    <a href="#team" onclick="navigateTo('team'); return false;" data-nav="team" class="nav-link px-3 py-2 text-sm font-mono font-bold uppercase tracking-wider text-neutral-400 hover:text-white transition-colors">Team</a>
-                    <a href="#about" onclick="navigateTo('about'); return false;" data-nav="about" class="nav-link px-3 py-2 text-sm font-mono font-bold uppercase tracking-wider text-neutral-400 hover:text-white transition-colors">About Us</a>
+                    <a href="#homepage" onclick="navigateTo('homepage'); return false;" data-nav="homepage" data-i18n="nav_home" class="nav-link px-3 py-2 text-sm font-mono font-bold uppercase tracking-wider text-neutral-400 hover:text-white transition-colors">Homepage</a>
+                    <a href="#games" onclick="navigateTo('games'); return false;" data-nav="games" data-i18n="nav_games" class="nav-link px-3 py-2 text-sm font-mono font-bold uppercase tracking-wider text-neutral-400 hover:text-white transition-colors">Games</a>
+                    <a href="#bots" onclick="navigateTo('bots'); return false;" data-nav="bots" data-i18n="nav_bots" class="nav-link px-3 py-2 text-sm font-mono font-bold uppercase tracking-wider text-neutral-400 hover:text-white transition-colors">Bots</a>
+                    <a href="#bulletins" onclick="navigateTo('bulletins'); return false;" data-nav="bulletins" data-i18n="nav_bulletins" class="nav-link px-3 py-2 text-sm font-mono font-bold uppercase tracking-wider text-neutral-400 hover:text-white transition-colors">Jeki Bulletins</a>
+                    <a href="#team" onclick="navigateTo('team'); return false;" data-nav="team" data-i18n="nav_team" class="nav-link px-3 py-2 text-sm font-mono font-bold uppercase tracking-wider text-neutral-400 hover:text-white transition-colors">Team</a>
+                    <a href="#about" onclick="navigateTo('about'); return false;" data-nav="about" data-i18n="nav_about" class="nav-link px-3 py-2 text-sm font-mono font-bold uppercase tracking-wider text-neutral-400 hover:text-white transition-colors">About Us</a>
                 </nav>
 
-                <!-- Theme Toggle & Mobile Menu Button -->
+                <!-- Language Selector, Theme Toggle & Mobile Menu Button -->
                 <div class="flex items-center gap-2">
+                    <!-- Language Dropdown -->
+                    <div class="relative" id="lang-selector-wrapper">
+                        <button type="button" onclick="toggleLangMenu()" aria-label="Select Language" class="px-3 py-2 border border-white/25 hover:border-white text-xs sm:text-sm font-mono font-bold uppercase tracking-wider text-white sharp-cut-sm transition-colors flex items-center gap-1.5">
+                            <span>🌐</span>
+                            <span id="current-lang-code">EN</span>
+                            <span class="text-[10px]">▼</span>
+                        </button>
+                        <div id="lang-dropdown" class="hidden absolute right-0 mt-2 w-48 max-h-80 overflow-y-auto border border-white/25 bg-[#0A0A0E] shadow-2xl z-50 sharp-cut-sm">
+                            <button type="button" onclick="setLanguage('en')" data-lang-opt="en" class="lang-opt w-full text-left px-4 py-2.5 text-xs font-mono font-bold uppercase tracking-wider text-white hover:bg-white hover:text-black transition-colors flex items-center justify-between">
+                                <span>ENGLISH</span><span>EN</span>
+                            </button>
+                            <button type="button" onclick="setLanguage('es')" data-lang-opt="es" class="lang-opt w-full text-left px-4 py-2.5 text-xs font-mono font-bold uppercase tracking-wider text-neutral-300 hover:bg-white hover:text-black transition-colors flex items-center justify-between">
+                                <span>ESPAÑOL</span><span>ES</span>
+                            </button>
+                            <button type="button" onclick="setLanguage('fr')" data-lang-opt="fr" class="lang-opt w-full text-left px-4 py-2.5 text-xs font-mono font-bold uppercase tracking-wider text-neutral-300 hover:bg-white hover:text-black transition-colors flex items-center justify-between">
+                                <span>FRANÇAIS</span><span>FR</span>
+                            </button>
+                            <button type="button" onclick="setLanguage('pt')" data-lang-opt="pt" class="lang-opt w-full text-left px-4 py-2.5 text-xs font-mono font-bold uppercase tracking-wider text-neutral-300 hover:bg-white hover:text-black transition-colors flex items-center justify-between">
+                                <span>PORTUGUÊS</span><span>PT</span>
+                            </button>
+                            <button type="button" onclick="setLanguage('de')" data-lang-opt="de" class="lang-opt w-full text-left px-4 py-2.5 text-xs font-mono font-bold uppercase tracking-wider text-neutral-300 hover:bg-white hover:text-black transition-colors flex items-center justify-between">
+                                <span>DEUTSCH</span><span>DE</span>
+                            </button>
+                            <button type="button" onclick="setLanguage('it')" data-lang-opt="it" class="lang-opt w-full text-left px-4 py-2.5 text-xs font-mono font-bold uppercase tracking-wider text-neutral-300 hover:bg-white hover:text-black transition-colors flex items-center justify-between">
+                                <span>ITALIANO</span><span>IT</span>
+                            </button>
+                            <button type="button" onclick="setLanguage('ru')" data-lang-opt="ru" class="lang-opt w-full text-left px-4 py-2.5 text-xs font-mono font-bold uppercase tracking-wider text-neutral-300 hover:bg-white hover:text-black transition-colors flex items-center justify-between">
+                                <span>РУССКИЙ</span><span>RU</span>
+                            </button>
+                            <button type="button" onclick="setLanguage('tr')" data-lang-opt="tr" class="lang-opt w-full text-left px-4 py-2.5 text-xs font-mono font-bold uppercase tracking-wider text-neutral-300 hover:bg-white hover:text-black transition-colors flex items-center justify-between">
+                                <span>TÜRKÇE</span><span>TR</span>
+                            </button>
+                            <button type="button" onclick="setLanguage('ar')" data-lang-opt="ar" class="lang-opt w-full text-left px-4 py-2.5 text-xs font-mono font-bold uppercase tracking-wider text-neutral-300 hover:bg-white hover:text-black transition-colors flex items-center justify-between">
+                                <span>العربية</span><span>AR</span>
+                            </button>
+                            <button type="button" onclick="setLanguage('ja')" data-lang-opt="ja" class="lang-opt w-full text-left px-4 py-2.5 text-xs font-mono font-bold uppercase tracking-wider text-neutral-300 hover:bg-white hover:text-black transition-colors flex items-center justify-between">
+                                <span>日本語</span><span>JA</span>
+                            </button>
+                            <button type="button" onclick="setLanguage('ko')" data-lang-opt="ko" class="lang-opt w-full text-left px-4 py-2.5 text-xs font-mono font-bold uppercase tracking-wider text-neutral-300 hover:bg-white hover:text-black transition-colors flex items-center justify-between">
+                                <span>한국어</span><span>KO</span>
+                            </button>
+                            <button type="button" onclick="setLanguage('zh')" data-lang-opt="zh" class="lang-opt w-full text-left px-4 py-2.5 text-xs font-mono font-bold uppercase tracking-wider text-neutral-300 hover:bg-white hover:text-black transition-colors flex items-center justify-between">
+                                <span>中文</span><span>ZH</span>
+                            </button>
+                        </div>
+                    </div>
+
                     <button type="button" onclick="toggleTheme()" aria-label="Toggle Light/Dark Mode" class="px-3.5 py-2 border border-white/25 hover:border-white text-xs sm:text-sm font-mono font-bold uppercase tracking-wider text-white sharp-cut-sm transition-colors flex items-center gap-1.5">
                         <span id="theme-icon">☀</span>
                         <span id="theme-label" class="hidden sm:inline">LIGHT</span>
                     </button>
 
-                    <button type="button" onclick="toggleMobileMenu()" aria-label="Open Navigation Menu" class="md:hidden px-3.5 py-2 border border-white/25 text-xs sm:text-sm font-mono font-bold uppercase text-white sharp-cut-sm">
+                    <button type="button" onclick="toggleMobileMenu()" aria-label="Open Navigation Menu" data-i18n="menu_btn" class="md:hidden px-3.5 py-2 border border-white/25 text-xs sm:text-sm font-mono font-bold uppercase text-white sharp-cut-sm">
                         MENU
                     </button>
                 </div>
@@ -203,12 +250,12 @@
 
         <!-- Mobile Dropdown Nav -->
         <div id="mobile-menu" class="hidden md:hidden border-t border-white/20 bg-[#050507] px-4 py-3 space-y-1">
-            <a href="#homepage" onclick="navigateTo('homepage'); toggleMobileMenu(); return false;" class="block px-3 py-3 text-sm font-mono font-bold uppercase tracking-wider text-white border-b border-white/10">Homepage</a>
-            <a href="#games" onclick="navigateTo('games'); toggleMobileMenu(); return false;" class="block px-3 py-3 text-sm font-mono font-bold uppercase tracking-wider text-white border-b border-white/10">Games</a>
-            <a href="#bots" onclick="navigateTo('bots'); toggleMobileMenu(); return false;" class="block px-3 py-3 text-sm font-mono font-bold uppercase tracking-wider text-white border-b border-white/10">Bots</a>
-            <a href="#bulletins" onclick="navigateTo('bulletins'); toggleMobileMenu(); return false;" class="block px-3 py-3 text-sm font-mono font-bold uppercase tracking-wider text-white border-b border-white/10">Jeki Bulletins</a>
-            <a href="#team" onclick="navigateTo('team'); toggleMobileMenu(); return false;" class="block px-3 py-3 text-sm font-mono font-bold uppercase tracking-wider text-white border-b border-white/10">Team</a>
-            <a href="#about" onclick="navigateTo('about'); toggleMobileMenu(); return false;" class="block px-3 py-3 text-sm font-mono font-bold uppercase tracking-wider text-white">About Us</a>
+            <a href="#homepage" onclick="navigateTo('homepage'); toggleMobileMenu(); return false;" data-i18n="nav_home" class="block px-3 py-3 text-sm font-mono font-bold uppercase tracking-wider text-white border-b border-white/10">Homepage</a>
+            <a href="#games" onclick="navigateTo('games'); toggleMobileMenu(); return false;" data-i18n="nav_games" class="block px-3 py-3 text-sm font-mono font-bold uppercase tracking-wider text-white border-b border-white/10">Games</a>
+            <a href="#bots" onclick="navigateTo('bots'); toggleMobileMenu(); return false;" data-i18n="nav_bots" class="block px-3 py-3 text-sm font-mono font-bold uppercase tracking-wider text-white border-b border-white/10">Bots</a>
+            <a href="#bulletins" onclick="navigateTo('bulletins'); toggleMobileMenu(); return false;" data-i18n="nav_bulletins" class="block px-3 py-3 text-sm font-mono font-bold uppercase tracking-wider text-white border-b border-white/10">Jeki Bulletins</a>
+            <a href="#team" onclick="navigateTo('team'); toggleMobileMenu(); return false;" data-i18n="nav_team" class="block px-3 py-3 text-sm font-mono font-bold uppercase tracking-wider text-white border-b border-white/10">Team</a>
+            <a href="#about" onclick="navigateTo('about'); toggleMobileMenu(); return false;" data-i18n="nav_about" class="block px-3 py-3 text-sm font-mono font-bold uppercase tracking-wider text-white">About Us</a>
         </div>
     </header>
 
@@ -221,20 +268,20 @@
         <section id="page-homepage" class="page-view space-y-16">
             <!-- Minimalist Futuristic Hero -->
             <div class="text-center max-w-3xl mx-auto pt-4 sm:pt-8 space-y-6">
-                <div class="inline-block px-3.5 py-1.5 border border-white/25 text-xs sm:text-sm font-mono uppercase tracking-[0.25em] text-neutral-400">
+                <div data-i18n="hero_badge" class="inline-block px-3.5 py-1.5 border border-white/25 text-xs sm:text-sm font-mono uppercase tracking-[0.25em] text-neutral-400">
                     INDEPENDENT GAME STUDIO
                 </div>
                 <h1 class="text-5xl sm:text-7xl font-bold tracking-tight uppercase text-white leading-none">
                     JEKI GAMES
                 </h1>
-                <p class="text-base sm:text-lg text-neutral-400 max-w-2xl mx-auto leading-relaxed">
+                <p data-i18n-html="hero_desc" class="text-base sm:text-lg text-neutral-400 max-w-2xl mx-auto leading-relaxed">
                     Crafting unique, immersive, and memorable gaming experiences. Home of <span class="text-white font-semibold">Ego Strikers</span> and <span class="text-white font-semibold">Elemental Battlegrounds</span>.
                 </p>
                 <div class="flex flex-wrap items-center justify-center gap-3.5 pt-2">
-                    <button type="button" onclick="navigateTo('games')" class="px-7 py-3.5 bg-white text-black font-mono text-sm font-bold uppercase tracking-widest sharp-cut-sm hover:opacity-90 transition-opacity">
+                    <button type="button" onclick="navigateTo('games')" data-i18n="btn_view_games" class="px-7 py-3.5 bg-white text-black font-mono text-sm font-bold uppercase tracking-widest sharp-cut-sm hover:opacity-90 transition-opacity">
                         VIEW GAMES
                     </button>
-                    <button type="button" onclick="navigateTo('team')" class="px-7 py-3.5 border border-white/30 text-white font-mono text-sm font-bold uppercase tracking-widest sharp-cut-sm hover:border-white transition-colors">
+                    <button type="button" onclick="navigateTo('team')" data-i18n="btn_meet_team" class="px-7 py-3.5 border border-white/30 text-white font-mono text-sm font-bold uppercase tracking-widest sharp-cut-sm hover:border-white transition-colors">
                         MEET THE TEAM
                     </button>
                 </div>
@@ -243,8 +290,8 @@
             <!-- Two Stacked Game Rectangles -->
             <div class="max-w-4xl mx-auto space-y-5">
                 <div class="flex items-center justify-between border-b border-white/15 pb-2.5">
-                    <span class="text-sm font-mono uppercase tracking-[0.2em] text-neutral-400">// STUDIO TITLES</span>
-                    <span class="text-sm font-mono uppercase text-neutral-500">02 PROJECTS</span>
+                    <span data-i18n="studio_titles" class="text-sm font-mono uppercase tracking-[0.2em] text-neutral-400">// STUDIO TITLES</span>
+                    <span data-i18n="two_projects" class="text-sm font-mono uppercase text-neutral-500">02 PROJECTS</span>
                 </div>
                 <div id="home-games-stack" class="space-y-5"></div>
             </div>
@@ -255,8 +302,8 @@
         <!-- =============================================================== -->
         <section id="page-games" class="page-view hidden space-y-8">
             <div class="max-w-4xl mx-auto border-b border-white/20 pb-6">
-                <span class="text-sm font-mono uppercase tracking-[0.25em] text-neutral-400">// PROJECTS</span>
-                <h1 class="text-4xl sm:text-6xl font-bold uppercase tracking-tight text-white mt-2">GAMES</h1>
+                <span data-i18n="kicker_projects" class="text-sm font-mono uppercase tracking-[0.25em] text-neutral-400">// PROJECTS</span>
+                <h1 data-i18n="nav_games" class="text-4xl sm:text-6xl font-bold uppercase tracking-tight text-white mt-2">GAMES</h1>
             </div>
 
             <!-- Two Stacked Big Rectangles -->
@@ -269,15 +316,15 @@
         <section id="page-bots" class="page-view hidden">
             <div class="max-w-4xl mx-auto">
                 <div class="border-b border-white/20 pb-6 mb-8">
-                    <span class="text-sm font-mono uppercase tracking-[0.25em] text-neutral-400">// DISCORD SYSTEMS</span>
-                    <h1 class="text-4xl sm:text-6xl font-bold uppercase tracking-tight text-white mt-2">BOTS</h1>
+                    <span data-i18n="kicker_discord" class="text-sm font-mono uppercase tracking-[0.25em] text-neutral-400">// DISCORD SYSTEMS</span>
+                    <h1 data-i18n="nav_bots" class="text-4xl sm:text-6xl font-bold uppercase tracking-tight text-white mt-2">BOTS</h1>
                 </div>
 
                 <div class="relative overflow-hidden border border-white/25 bg-[#0A0A0E] py-24 sm:py-32 px-6 text-center sharp-cut">
                     <div class="scanline-bar pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-transparent via-white/10 to-transparent"></div>
-                    <p class="text-sm font-mono uppercase tracking-[0.35em] text-neutral-400 mb-4">JEKI AUTOMATION NETWORK</p>
+                    <p data-i18n="bots_network" class="text-sm font-mono uppercase tracking-[0.35em] text-neutral-400 mb-4">JEKI AUTOMATION NETWORK</p>
                     <h2 class="coming-soon-glow text-4xl sm:text-6xl font-mono font-bold uppercase tracking-[0.18em] text-white">
-                        COMING SOON<span class="dot-1">.</span><span class="dot-2">.</span><span class="dot-3">.</span>
+                        <span data-i18n="coming_soon_word">COMING SOON</span><span class="dot-1">.</span><span class="dot-2">.</span><span class="dot-3">.</span>
                     </h2>
                 </div>
             </div>
@@ -289,14 +336,14 @@
         <section id="page-bulletins" class="page-view hidden">
             <div class="max-w-4xl mx-auto">
                 <div class="border-b border-white/20 pb-6 mb-8">
-                    <span class="text-sm font-mono uppercase tracking-[0.25em] text-neutral-400">// STUDIO DISPATCH</span>
-                    <h1 class="text-4xl sm:text-6xl font-bold uppercase tracking-tight text-white mt-2">JEKI BULLETINS</h1>
+                    <span data-i18n="kicker_dispatch" class="text-sm font-mono uppercase tracking-[0.25em] text-neutral-400">// STUDIO DISPATCH</span>
+                    <h1 data-i18n="nav_bulletins" class="text-4xl sm:text-6xl font-bold uppercase tracking-tight text-white mt-2">JEKI BULLETINS</h1>
                 </div>
 
                 <div class="relative overflow-hidden border border-white/25 bg-[#0A0A0E] py-24 sm:py-32 px-6 text-center sharp-cut">
                     <div class="scanline-bar pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-transparent via-white/10 to-transparent"></div>
                     <h2 class="coming-soon-glow text-4xl sm:text-6xl font-mono font-bold uppercase tracking-[0.18em] text-white">
-                        COMING SOON<span class="dot-1">.</span><span class="dot-2">.</span><span class="dot-3">.</span>
+                        <span data-i18n="coming_soon_word">COMING SOON</span><span class="dot-1">.</span><span class="dot-2">.</span><span class="dot-3">.</span>
                     </h2>
                 </div>
             </div>
@@ -314,8 +361,8 @@
         <!-- =============================================================== -->
         <section id="page-team" class="page-view hidden space-y-10">
             <div class="max-w-4xl mx-auto border-b border-white/20 pb-6">
-                <span class="text-sm font-mono uppercase tracking-[0.25em] text-neutral-400">// STUDIO CREDITS</span>
-                <h1 class="text-4xl sm:text-6xl font-bold uppercase tracking-tight text-white mt-2">TEAM</h1>
+                <span data-i18n="kicker_credits" class="text-sm font-mono uppercase tracking-[0.25em] text-neutral-400">// STUDIO CREDITS</span>
+                <h1 data-i18n="nav_team" class="text-4xl sm:text-6xl font-bold uppercase tracking-tight text-white mt-2">TEAM</h1>
             </div>
 
             <div class="max-w-4xl mx-auto space-y-8">
@@ -323,16 +370,16 @@
                 <div class="space-y-4">
                     <div class="flex items-center gap-3">
                         <span class="px-3 py-1 bg-white text-black font-mono text-xs font-bold uppercase tracking-widest">01</span>
-                        <h2 class="text-base font-mono font-bold uppercase tracking-[0.2em] text-white">HEAD DEVELOPERS</h2>
+                        <h2 data-i18n="role_head_devs" class="text-base font-mono font-bold uppercase tracking-[0.2em] text-white">HEAD DEVELOPERS</h2>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div class="border border-white/25 bg-[#0A0A0E] p-7 sharp-cut-sm">
-                            <p class="text-xs font-mono uppercase tracking-widest text-neutral-400 mb-1.5">HEAD DEVELOPER</p>
+                            <p data-i18n="role_head_dev" class="text-xs font-mono uppercase tracking-widest text-neutral-400 mb-1.5">HEAD DEVELOPER</p>
                             <h3 class="text-2xl sm:text-3xl font-bold uppercase tracking-wide text-white">NAPOLEON</h3>
                         </div>
                         <div class="border border-white/25 bg-[#0A0A0E] p-7 sharp-cut-sm">
-                            <p class="text-xs font-mono uppercase tracking-widest text-neutral-400 mb-1.5">HEAD DEVELOPER</p>
+                            <p data-i18n="role_head_dev" class="text-xs font-mono uppercase tracking-widest text-neutral-400 mb-1.5">HEAD DEVELOPER</p>
                             <h3 class="text-2xl sm:text-3xl font-bold uppercase tracking-wide text-white">MARTY</h3>
                         </div>
                     </div>
@@ -342,20 +389,20 @@
                 <div class="space-y-4">
                     <div class="flex items-center gap-3">
                         <span class="px-3 py-1 bg-white text-black font-mono text-xs font-bold uppercase tracking-widest">02</span>
-                        <h2 class="text-base font-mono font-bold uppercase tracking-[0.2em] text-white">EXECUTIVE DEVELOPERS</h2>
+                        <h2 data-i18n="role_exec_devs" class="text-base font-mono font-bold uppercase tracking-[0.2em] text-white">EXECUTIVE DEVELOPERS</h2>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                         <div class="border border-white/25 bg-[#0A0A0E] p-7 sharp-cut-sm">
-                            <p class="text-xs font-mono uppercase tracking-widest text-neutral-400 mb-1.5">EXECUTIVE DEVELOPER</p>
+                            <p data-i18n="role_exec_dev" class="text-xs font-mono uppercase tracking-widest text-neutral-400 mb-1.5">EXECUTIVE DEVELOPER</p>
                             <h3 class="text-xl sm:text-2xl font-bold uppercase tracking-wide text-white">GAMER</h3>
                         </div>
                         <div class="border border-white/25 bg-[#0A0A0E] p-7 sharp-cut-sm">
-                            <p class="text-xs font-mono uppercase tracking-widest text-neutral-400 mb-1.5">EXECUTIVE DEVELOPER</p>
+                            <p data-i18n="role_exec_dev" class="text-xs font-mono uppercase tracking-widest text-neutral-400 mb-1.5">EXECUTIVE DEVELOPER</p>
                             <h3 class="text-xl sm:text-2xl font-bold uppercase tracking-wide text-white">RAW</h3>
                         </div>
                         <div class="border border-white/25 bg-[#0A0A0E] p-7 sharp-cut-sm">
-                            <p class="text-xs font-mono uppercase tracking-widest text-neutral-400 mb-1.5">EXECUTIVE DEVELOPER</p>
+                            <p data-i18n="role_exec_dev" class="text-xs font-mono uppercase tracking-widest text-neutral-400 mb-1.5">EXECUTIVE DEVELOPER</p>
                             <h3 class="text-xl sm:text-2xl font-bold uppercase tracking-wide text-white">BROOKSTAR</h3>
                         </div>
                     </div>
@@ -368,22 +415,22 @@
         <!-- =============================================================== -->
         <section id="page-about" class="page-view hidden space-y-10">
             <div class="max-w-4xl mx-auto border-b border-white/20 pb-6">
-                <span class="text-sm font-mono uppercase tracking-[0.25em] text-neutral-400">// STUDIO PROFILE</span>
-                <h1 class="text-4xl sm:text-6xl font-bold uppercase tracking-tight text-white mt-2">ABOUT JEKI GAMES</h1>
+                <span data-i18n="kicker_profile" class="text-sm font-mono uppercase tracking-[0.25em] text-neutral-400">// STUDIO PROFILE</span>
+                <h1 data-i18n="about_heading" class="text-4xl sm:text-6xl font-bold uppercase tracking-tight text-white mt-2">ABOUT JEKI GAMES</h1>
             </div>
 
             <div class="max-w-4xl mx-auto space-y-8">
                 <div class="border border-white/25 bg-[#0A0A0E] p-7 sm:p-11 space-y-6 text-base sm:text-lg text-neutral-300 leading-relaxed sharp-cut">
-                    <p>
+                    <p data-i18n-html="about_p1">
                         <strong class="text-white">Jeki Games</strong> is an independent game development studio focused on creating unique, immersive, and memorable gaming experiences. Our goal is to bring creative ideas to life through passion, teamwork, and dedication, developing games that players can enjoy, explore, and connect with.
                     </p>
-                    <p>
+                    <p data-i18n="about_p2">
                         Behind every project is a team of developers and creatives working together to turn ideas into reality. From programming and game design to user interfaces, animations, visual effects, and sound design, we aim to make every part of our games feel meaningful and polished.
                     </p>
-                    <p>
+                    <p data-i18n="about_p3">
                         We believe that great games are built through more than just development. They require creativity, collaboration, dedication, and a willingness to keep improving. We value the people behind our projects just as much as the communities that support them.
                     </p>
-                    <p>
+                    <p data-i18n="about_p4">
                         As an independent studio, we are constantly learning, growing, and working towards new goals. Every project is another opportunity to improve our skills, explore new ideas, and create experiences worth remembering.
                     </p>
                 </div>
@@ -391,17 +438,17 @@
                 <!-- Community & Contact Block in About Us -->
                 <div class="border border-white/25 bg-[#0A0A0E] p-7 sm:p-9 flex flex-col sm:flex-row sm:items-center justify-between gap-6 sharp-cut-sm">
                     <div class="space-y-2">
-                        <p class="text-sm font-mono uppercase tracking-[0.25em] text-neutral-400">// COMMUNITY &amp; CONTACT</p>
-                        <h2 class="text-2xl font-bold uppercase text-white">JOIN THE JEKI GAMES COMMUNITY</h2>
+                        <p data-i18n="kicker_contact" class="text-sm font-mono uppercase tracking-[0.25em] text-neutral-400">// COMMUNITY &amp; CONTACT</p>
+                        <h2 data-i18n="join_community_title" class="text-2xl font-bold uppercase text-white">JOIN THE JEKI GAMES COMMUNITY</h2>
                         <p class="text-sm sm:text-base font-mono text-neutral-400">
-                            OFFICIAL EMAIL: <a href="mailto:jekigamesofficial@gmail.com" class="text-white underline hover:opacity-80">jekigamesofficial@gmail.com</a>
+                            <span data-i18n="official_email_label">OFFICIAL EMAIL:</span> <a href="mailto:jekigamesofficial@gmail.com" class="text-white underline hover:opacity-80">jekigamesofficial@gmail.com</a>
                         </p>
                     </div>
                     <div class="flex flex-wrap items-center gap-3 shrink-0">
-                        <a data-discord-link href="https://discord.gg/YOUR_INVITE_CODE" target="_blank" rel="noopener noreferrer" class="px-6 py-3.5 bg-white text-black font-mono text-sm font-bold uppercase tracking-widest sharp-cut-sm hover:opacity-90 transition-opacity">
+                        <a data-discord-link data-i18n="discord_server_btn" href="https://discord.gg/YOUR_INVITE_CODE" target="_blank" rel="noopener noreferrer" class="px-6 py-3.5 bg-white text-black font-mono text-sm font-bold uppercase tracking-widest sharp-cut-sm hover:opacity-90 transition-opacity">
                             DISCORD SERVER
                         </a>
-                        <button type="button" onclick="copyStudioEmail()" class="px-5 py-3.5 border border-white/30 text-white font-mono text-sm font-bold uppercase tracking-wider sharp-cut-sm hover:border-white">
+                        <button type="button" onclick="copyStudioEmail()" data-i18n="copy_email_btn" class="px-5 py-3.5 border border-white/30 text-white font-mono text-sm font-bold uppercase tracking-wider sharp-cut-sm hover:border-white">
                             COPY EMAIL
                         </button>
                     </div>
@@ -656,29 +703,29 @@
                         <span class="font-bold uppercase tracking-widest text-lg text-white">JEKI GAMES</span>
                     </div>
                     <p class="text-sm font-mono text-neutral-400">
-                        EMAIL: <a href="mailto:jekigamesofficial@gmail.com" class="text-white underline hover:opacity-80">jekigamesofficial@gmail.com</a>
+                        <span data-i18n="email_label">EMAIL:</span> <a href="mailto:jekigamesofficial@gmail.com" class="text-white underline hover:opacity-80">jekigamesofficial@gmail.com</a>
                     </p>
                 </div>
 
                 <div class="flex flex-wrap items-center gap-3">
-                    <a data-discord-link href="https://discord.gg/YOUR_INVITE_CODE" target="_blank" rel="noopener noreferrer" class="px-6 py-3 bg-white text-black font-mono text-sm font-bold uppercase tracking-widest sharp-cut-sm hover:opacity-90 transition-opacity">
+                    <a data-discord-link data-i18n="join_discord_btn" href="https://discord.gg/YOUR_INVITE_CODE" target="_blank" rel="noopener noreferrer" class="px-6 py-3 bg-white text-black font-mono text-sm font-bold uppercase tracking-widest sharp-cut-sm hover:opacity-90 transition-opacity">
                         JOIN DISCORD SERVER
                     </a>
-                    <a href="mailto:jekigamesofficial@gmail.com" class="px-5 py-3 border border-white/25 text-white font-mono text-sm font-bold uppercase tracking-wider sharp-cut-sm hover:border-white">
+                    <a data-i18n="contact_studio_btn" href="mailto:jekigamesofficial@gmail.com" class="px-5 py-3 border border-white/25 text-white font-mono text-sm font-bold uppercase tracking-wider sharp-cut-sm hover:border-white">
                         CONTACT STUDIO
                     </a>
                 </div>
             </div>
 
             <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-sm font-mono text-neutral-500">
-                <p>&copy; 2026 JEKI GAMES. ALL RIGHTS RESERVED.</p>
+                <p data-i18n="copyright_text">&copy; 2026 JEKI GAMES. ALL RIGHTS RESERVED.</p>
                 <div class="flex flex-wrap items-center justify-center gap-4">
-                    <a href="#homepage" onclick="navigateTo('homepage'); return false;" class="hover:text-white">HOMEPAGE</a>
-                    <a href="#games" onclick="navigateTo('games'); return false;" class="hover:text-white">GAMES</a>
-                    <a href="#bots" onclick="navigateTo('bots'); return false;" class="hover:text-white">BOTS</a>
-                    <a href="#bulletins" onclick="navigateTo('bulletins'); return false;" class="hover:text-white">BULLETINS</a>
-                    <a href="#team" onclick="navigateTo('team'); return false;" class="hover:text-white">TEAM</a>
-                    <a href="#about" onclick="navigateTo('about'); return false;" class="hover:text-white">ABOUT US</a>
+                    <a href="#homepage" onclick="navigateTo('homepage'); return false;" data-i18n="nav_home" class="hover:text-white">HOMEPAGE</a>
+                    <a href="#games" onclick="navigateTo('games'); return false;" data-i18n="nav_games" class="hover:text-white">GAMES</a>
+                    <a href="#bots" onclick="navigateTo('bots'); return false;" data-i18n="nav_bots" class="hover:text-white">BOTS</a>
+                    <a href="#bulletins" onclick="navigateTo('bulletins'); return false;" data-i18n="nav_bulletins" class="hover:text-white">BULLETINS</a>
+                    <a href="#team" onclick="navigateTo('team'); return false;" data-i18n="nav_team" class="hover:text-white">TEAM</a>
+                    <a href="#about" onclick="navigateTo('about'); return false;" data-i18n="nav_about" class="hover:text-white">ABOUT US</a>
                     <a href="#admin" onclick="navigateTo('admin'); return false;" class="hover:text-white">ADMIN</a>
                 </div>
             </div>
@@ -708,47 +755,569 @@
         const STORAGE_KEY_BOTS = 'jeki_bots_list_v4';
         const STORAGE_KEY_PIN = 'jeki_games_admin_pin_v1';
         const STORAGE_KEY_THEME = 'jeki_games_theme_v1';
+        const STORAGE_KEY_LANG = 'jeki_games_lang_v1';
         const DEFAULT_PIN = 'jeki2026';
 
-        function showStudioToast(msg) {
-            const toast = document.getElementById('studio-toast');
-            const text = document.getElementById('studio-toast-text');
-            if (!toast || !text) return;
-            text.textContent = msg;
-            toast.classList.remove('hidden');
-            clearTimeout(window._jekiToastTimer);
-            window._jekiToastTimer = setTimeout(() => {
-                toast.classList.add('hidden');
-            }, 3000);
+        // =========================================================================
+        // MULTI-LANGUAGE DICTIONARY & SWITCHER
+        // =========================================================================
+        const I18N_STRINGS = {
+            en: {
+                nav_home: 'Homepage',
+                nav_games: 'Games',
+                nav_bots: 'Bots',
+                nav_bulletins: 'Jeki Bulletins',
+                nav_team: 'Team',
+                nav_about: 'About Us',
+                menu_btn: 'MENU',
+                hero_badge: 'INDEPENDENT GAME STUDIO',
+                hero_desc: 'Crafting unique, immersive, and memorable gaming experiences. Home of <span class="text-white font-semibold">Ego Strikers</span> and <span class="text-white font-semibold">Elemental Battlegrounds</span>.',
+                btn_view_games: 'VIEW GAMES',
+                btn_meet_team: 'MEET THE TEAM',
+                studio_titles: '// STUDIO TITLES',
+                two_projects: '02 PROJECTS',
+                kicker_projects: '// PROJECTS',
+                kicker_discord: '// DISCORD SYSTEMS',
+                bots_network: 'JEKI AUTOMATION NETWORK',
+                kicker_dispatch: '// STUDIO DISPATCH',
+                coming_soon_word: 'COMING SOON',
+                kicker_credits: '// STUDIO CREDITS',
+                role_head_devs: 'HEAD DEVELOPERS',
+                role_head_dev: 'HEAD DEVELOPER',
+                role_exec_devs: 'EXECUTIVE DEVELOPERS',
+                role_exec_dev: 'EXECUTIVE DEVELOPER',
+                kicker_profile: '// STUDIO PROFILE',
+                about_heading: 'ABOUT JEKI GAMES',
+                about_p1: '<strong class="text-white">Jeki Games</strong> is an independent game development studio focused on creating unique, immersive, and memorable gaming experiences. Our goal is to bring creative ideas to life through passion, teamwork, and dedication, developing games that players can enjoy, explore, and connect with.',
+                about_p2: 'Behind every project is a team of developers and creatives working together to turn ideas into reality. From programming and game design to user interfaces, animations, visual effects, and sound design, we aim to make every part of our games feel meaningful and polished.',
+                about_p3: 'We believe that great games are built through more than just development. They require creativity, collaboration, dedication, and a willingness to keep improving. We value the people behind our projects just as much as the communities that support them.',
+                about_p4: 'As an independent studio, we are constantly learning, growing, and working towards new goals. Every project is another opportunity to improve our skills, explore new ideas, and create experiences worth remembering.',
+                kicker_contact: '// COMMUNITY & CONTACT',
+                join_community_title: 'JOIN THE JEKI GAMES COMMUNITY',
+                official_email_label: 'OFFICIAL EMAIL:',
+                discord_server_btn: 'DISCORD SERVER',
+                copy_email_btn: 'COPY EMAIL',
+                email_label: 'EMAIL:',
+                join_discord_btn: 'JOIN DISCORD SERVER',
+                contact_studio_btn: 'CONTACT STUDIO',
+                copyright_text: '© 2026 JEKI GAMES. ALL RIGHTS RESERVED.',
+                title_prefix: 'TITLE'
+            },
+            es: {
+                nav_home: 'Inicio',
+                nav_games: 'Juegos',
+                nav_bots: 'Bots',
+                nav_bulletins: 'Boletines Jeki',
+                nav_team: 'Equipo',
+                nav_about: 'Nosotros',
+                menu_btn: 'MENÚ',
+                hero_badge: 'ESTUDIO INDEPENDIENTE DE VIDEOJUEGOS',
+                hero_desc: 'Creando experiencias de juego únicas, inmersivas e inolvidables. Hogar de <span class="text-white font-semibold">Ego Strikers</span> y <span class="text-white font-semibold">Elemental Battlegrounds</span>.',
+                btn_view_games: 'VER JUEGOS',
+                btn_meet_team: 'CONOCER AL EQUIPO',
+                studio_titles: '// TÍTULOS DEL ESTUDIO',
+                two_projects: '02 PROYECTOS',
+                kicker_projects: '// PROYECTOS',
+                kicker_discord: '// SISTEMAS DE DISCORD',
+                bots_network: 'RED DE AUTOMATIZACIÓN JEKI',
+                kicker_dispatch: '// BOLETÍN DEL ESTUDIO',
+                coming_soon_word: 'PRÓXIMAMENTE',
+                kicker_credits: '// CRÉDITOS DEL ESTUDIO',
+                role_head_devs: 'DESARROLLADORES PRINCIPALES',
+                role_head_dev: 'DESARROLLADOR PRINCIPAL',
+                role_exec_devs: 'DESARROLLADORES EJECUTIVOS',
+                role_exec_dev: 'DESARROLLADOR EJECUTIVO',
+                kicker_profile: '// PERFIL DEL ESTUDIO',
+                about_heading: 'SOBRE JEKI GAMES',
+                about_p1: '<strong class="text-white">Jeki Games</strong> es un estudio independiente de desarrollo de videojuegos enfocado en crear experiencias únicas, inmersivas y memorables. Nuestro objetivo es dar vida a ideas creativas a través de la pasión, el trabajo en equipo y la dedicación.',
+                about_p2: 'Detrás de cada proyecto hay un equipo de desarrolladores y creativos trabajando juntos para hacer realidad las ideas. Desde programación y diseño de juegos hasta interfaces, animaciones, efectos visuales y sonido, buscamos que cada detalle sea pulido y significativo.',
+                about_p3: 'Creemos que los grandes juegos se construyen con creatividad, colaboración, dedicación y mejora continua. Valoramos tanto a las personas detrás de nuestros proyectos como a las comunidades que los apoyan.',
+                about_p4: 'Como estudio independiente, aprendemos, crecemos y avanzamos constantemente hacia nuevas metas. Cada proyecto es una oportunidad para mejorar nuestras habilidades y crear experiencias dignas de recordar.',
+                kicker_contact: '// COMUNIDAD Y CONTACTO',
+                join_community_title: 'ÚNETE A LA COMUNIDAD DE JEKI GAMES',
+                official_email_label: 'CORREO OFICIAL:',
+                discord_server_btn: 'SERVIDOR DE DISCORD',
+                copy_email_btn: 'COPIAR CORREO',
+                email_label: 'CORREO:',
+                join_discord_btn: 'UNIRSE A DISCORD',
+                contact_studio_btn: 'CONTACTAR ESTUDIO',
+                copyright_text: '© 2026 JEKI GAMES. TODOS LOS DERECHOS RESERVADOS.',
+                title_prefix: 'TÍTULO'
+            },
+            fr: {
+                nav_home: 'Accueil',
+                nav_games: 'Jeux',
+                nav_bots: 'Bots',
+                nav_bulletins: 'Bulletins Jeki',
+                nav_team: 'Équipe',
+                nav_about: 'À Propos',
+                menu_btn: 'MENU',
+                hero_badge: 'STUDIO DE JEU INDÉPENDANT',
+                hero_desc: 'Création d’expériences de jeu uniques, immersives et mémorables. Créateurs de <span class="text-white font-semibold">Ego Strikers</span> et <span class="text-white font-semibold">Elemental Battlegrounds</span>.',
+                btn_view_games: 'VOIR LES JEUX',
+                btn_meet_team: 'RENCONTRER L’ÉQUIPE',
+                studio_titles: '// TITRES DU STUDIO',
+                two_projects: '02 PROJETS',
+                kicker_projects: '// PROJETS',
+                kicker_discord: '// SYSTÈMES DISCORD',
+                bots_network: 'RÉSEAU D’AUTOMATISATION JEKI',
+                kicker_dispatch: '// DÉPÊCHE DU STUDIO',
+                coming_soon_word: 'BIENTÔT DISPONIBLE',
+                kicker_credits: '// CRÉDITS DU STUDIO',
+                role_head_devs: 'DÉVELOPPEURS PRINCIPAUX',
+                role_head_dev: 'DÉVELOPPEUR PRINCIPAL',
+                role_exec_devs: 'DÉVELOPPEURS EXÉCUTIFS',
+                role_exec_dev: 'DÉVELOPPEUR EXÉCUTIF',
+                kicker_profile: '// PROFIL DU STUDIO',
+                about_heading: 'À PROPOS DE JEKI GAMES',
+                about_p1: '<strong class="text-white">Jeki Games</strong> est un studio indépendant de développement de jeux vidéo dédié à la création d’expériences uniques, immersives et mémorables. Notre objectif est de donner vie aux idées créatives grâce à la passion et au travail d’équipe.',
+                about_p2: 'Derrière chaque projet se trouve une équipe de développeurs et de créatifs collaborant pour transformer les idées en réalité : programmation, game design, interfaces, animations, effets visuels et conception sonore.',
+                about_p3: 'Nous pensons que les grands jeux exigent créativité, collaboration, dévouement et volonté de s’améliorer constamment. Nous accordons autant d’importance à nos équipes qu’aux communautés qui nous soutiennent.',
+                about_p4: 'En tant que studio indépendant, nous apprenons et grandissons chaque jour vers de nouveaux objectifs afin de créer des expériences inoubliables.',
+                kicker_contact: '// COMMUNAUTÉ & CONTACT',
+                join_community_title: 'REJOIGNEZ LA COMMUNAUTÉ JEKI GAMES',
+                official_email_label: 'E-MAIL OFFICIEL :',
+                discord_server_btn: 'SERVEUR DISCORD',
+                copy_email_btn: 'COPIER L’E-MAIL',
+                email_label: 'E-MAIL :',
+                join_discord_btn: 'REJOINDRE DISCORD',
+                contact_studio_btn: 'CONTACTER LE STUDIO',
+                copyright_text: '© 2026 JEKI GAMES. TOUS DROITS RÉSERVÉS.',
+                title_prefix: 'TITRE'
+            },
+            pt: {
+                nav_home: 'Início',
+                nav_games: 'Jogos',
+                nav_bots: 'Bots',
+                nav_bulletins: 'Boletins Jeki',
+                nav_team: 'Equipe',
+                nav_about: 'Sobre Nós',
+                menu_btn: 'MENU',
+                hero_badge: 'ESTÚDIO INDEPENDENTE DE JOGOS',
+                hero_desc: 'Criando experiências de jogo únicas, imersivas e memoráveis. Casa de <span class="text-white font-semibold">Ego Strikers</span> e <span class="text-white font-semibold">Elemental Battlegrounds</span>.',
+                btn_view_games: 'VER JOGOS',
+                btn_meet_team: 'CONHECER A EQUIPE',
+                studio_titles: '// TÍTULOS DO ESTÚDIO',
+                two_projects: '02 PROJETOS',
+                kicker_projects: '// PROJETOS',
+                kicker_discord: '// SISTEMAS DISCORD',
+                bots_network: 'REDE DE AUTOMAÇÃO JEKI',
+                kicker_dispatch: '// COMUNICADO DO ESTÚDIO',
+                coming_soon_word: 'EM BREVE',
+                kicker_credits: '// CRÉDITOS DO ESTÚDIO',
+                role_head_devs: 'DESENVOLVEDORES CHEFES',
+                role_head_dev: 'DESENVOLVEDOR CHEFE',
+                role_exec_devs: 'DESENVOLVEDORES EXECUTIVOS',
+                role_exec_dev: 'DESENVOLVEDOR EXECUTIVO',
+                kicker_profile: '// PERFIL DO ESTÚDIO',
+                about_heading: 'SOBRE A JEKI GAMES',
+                about_p1: '<strong class="text-white">Jeki Games</strong> é um estúdio independente de desenvolvimento de jogos focado em criar experiências únicas, imersivas e memoráveis através da paixão, trabalho em equipe e dedicação.',
+                about_p2: 'Por trás de cada projeto existe uma equipe de desenvolvedores e criativos trabalhando juntos desde a programação e design de jogos até interfaces, animações, efeitos visuais e áudio.',
+                about_p3: 'Acreditamos que grandes jogos exigem criatividade, colaboração, dedicação e evolução constante. Valorizamos as pessoas por trás dos projetos tanto quanto as comunidades que os apoiam.',
+                about_p4: 'Como um estúdio independente, estamos sempre aprendendo, crescendo e buscando novos objetivos para criar experiências que valham a pena lembrar.',
+                kicker_contact: '// COMUNIDADE E CONTATO',
+                join_community_title: 'ENTRE NA COMUNIDADE JEKI GAMES',
+                official_email_label: 'E-MAIL OFICIAL:',
+                discord_server_btn: 'SERVIDOR DISCORD',
+                copy_email_btn: 'COPIAR E-MAIL',
+                email_label: 'E-MAIL:',
+                join_discord_btn: 'ENTRAR NO DISCORD',
+                contact_studio_btn: 'CONTATAR ESTÚDIO',
+                copyright_text: '© 2026 JEKI GAMES. TODOS OS DIREITOS RESERVADOS.',
+                title_prefix: 'TÍTULO'
+            },
+            de: {
+                nav_home: 'Startseite',
+                nav_games: 'Spiele',
+                nav_bots: 'Bots',
+                nav_bulletins: 'Jeki Bulletins',
+                nav_team: 'Team',
+                nav_about: 'Über Uns',
+                menu_btn: 'MENÜ',
+                hero_badge: 'UNABHÄNGIGES SPIELESTUDIO',
+                hero_desc: 'Wir erschaffen einzigartige, fesselnde und unvergessliche Spielerlebnisse. Zuhause von <span class="text-white font-semibold">Ego Strikers</span> und <span class="text-white font-semibold">Elemental Battlegrounds</span>.',
+                btn_view_games: 'SPIELE ANSEHEN',
+                btn_meet_team: 'TEAM KENNENLERNEN',
+                studio_titles: '// STUDIO-TITEL',
+                two_projects: '02 PROJEKTE',
+                kicker_projects: '// PROJEKTE',
+                kicker_discord: '// DISCORD-SYSTEME',
+                bots_network: 'JEKI AUTOMATIONSNETZWERK',
+                kicker_dispatch: '// STUDIO-BERICHT',
+                coming_soon_word: 'DEMNÄCHST',
+                kicker_credits: '// STUDIO-CREDITS',
+                role_head_devs: 'HAUPTENTWICKLER',
+                role_head_dev: 'HAUPTENTWICKLER',
+                role_exec_devs: 'LEITENDE ENTWICKLER',
+                role_exec_dev: 'LEITENDER ENTWICKLER',
+                kicker_profile: '// STUDIOPROFIL',
+                about_heading: 'ÜBER JEKI GAMES',
+                about_p1: '<strong class="text-white">Jeki Games</strong> ist ein unabhängiges Spielestudio, das sich auf die Entwicklung einzigartiger, immersiver und unvergesslicher Spielerlebnisse durch Leidenschaft und Teamarbeit konzentriert.',
+                about_p2: 'Hinter jedem Projekt steht ein Team aus Entwicklern und Kreativen – von Programmierung und Game Design bis hin zu Benutzeroberflächen, Animationen, visuellen Effekten und Sounddesign.',
+                about_p3: 'Wir glauben, dass großartige Spiele Kreativität, Zusammenarbeit, Hingabe und stetige Weiterentwicklung erfordern. Wir schätzen unser Team ebenso wie die Community, die uns unterstützt.',
+                about_p4: 'Als unabhängiges Studio lernen und wachsen wir kontinuierlich, um neue Ideen zu erforschen und unvergessliche Spiele zu erschaffen.',
+                kicker_contact: '// COMMUNITY & KONTAKT',
+                join_community_title: 'TRITT DER JEKI GAMES COMMUNITY BEI',
+                official_email_label: 'OFFIZIELLE E-MAIL:',
+                discord_server_btn: 'DISCORD-SERVER',
+                copy_email_btn: 'E-MAIL KOPIEREN',
+                email_label: 'E-MAIL:',
+                join_discord_btn: 'DISCORD BEITRETEN',
+                contact_studio_btn: 'STUDIO KONTAKTIEREN',
+                copyright_text: '© 2026 JEKI GAMES. ALLE RECHTE VORBEHALTEN.',
+                title_prefix: 'TITEL'
+            },
+            ja: {
+                nav_home: 'ホーム',
+                nav_games: 'ゲーム',
+                nav_bots: 'ボット',
+                nav_bulletins: 'Jeki 速報',
+                nav_team: 'チーム',
+                nav_about: 'スタジオ概要',
+                menu_btn: 'メニュー',
+                hero_badge: 'インディペンデント・ゲームスタジオ',
+                hero_desc: '独創的で没入感のある記憶に残るゲーム体験を創造。<span class="text-white font-semibold">Ego Strikers</span> と <span class="text-white font-semibold">Elemental Battlegrounds</span> の開発スタジオ。',
+                btn_view_games: 'ゲームを見る',
+                btn_meet_team: 'チームを見る',
+                studio_titles: '// スタジオタイトル',
+                two_projects: '02 プロジェクト',
+                kicker_projects: '// プロジェクト',
+                kicker_discord: '// DISCORD システム',
+                bots_network: 'JEKI オートメーションネットワーク',
+                kicker_dispatch: '// スタジオ通信',
+                coming_soon_word: '近日公開',
+                kicker_credits: '// スタジオクレジット',
+                role_head_devs: 'ヘッドデベロッパー',
+                role_head_dev: 'ヘッドデベロッパー',
+                role_exec_devs: 'エグゼクティブデベロッパー',
+                role_exec_dev: 'エグゼクティブデベロッパー',
+                kicker_profile: '// スタジオプロフィール',
+                about_heading: 'JEKI GAMES について',
+                about_p1: '<strong class="text-white">Jeki Games</strong> は、情熱とチームワークによって独創的で没入感のあるゲーム体験を生み出すインディペンデント・ゲームスタジオです。',
+                about_p2: 'すべてのプロジェクトの背後には、プログラミングやゲームデザインからUI、アニメーション、VFX、サウンドデザインまで細部にこだわる開発者とクリエイターのチームがいます。',
+                about_p3: '優れたゲームは創造性、協力、献身、そして絶え間ない改善から生まれると信じています。私たちは開発メンバーとコミュニティの双方を大切にしています。',
+                about_p4: '独立系スタジオとして常に学び成長し、新しい目標に向かって記憶に残る体験を創り続けます。',
+                kicker_contact: '// コミュニティ＆お問い合わせ',
+                join_community_title: 'JEKI GAMES コミュニティに参加',
+                official_email_label: '公式メール:',
+                discord_server_btn: 'DISCORD サーバー',
+                copy_email_btn: 'メールをコピー',
+                email_label: 'メール:',
+                join_discord_btn: 'DISCORD に参加',
+                contact_studio_btn: 'スタジオに連絡',
+                copyright_text: '© 2026 JEKI GAMES. ALL RIGHTS RESERVED.',
+                title_prefix: 'タイトル'
+            },
+            it: {
+                nav_home: 'Home',
+                nav_games: 'Giochi',
+                nav_bots: 'Bot',
+                nav_bulletins: 'Bollettini Jeki',
+                nav_team: 'Team',
+                nav_about: 'Chi Siamo',
+                menu_btn: 'MENU',
+                hero_badge: 'STUDIO INDIPENDENTE DI VIDEOGIOCHI',
+                hero_desc: 'Creiamo esperienze di gioco uniche, coinvolgenti e memorabili. Casa di <span class="text-white font-semibold">Ego Strikers</span> e <span class="text-white font-semibold">Elemental Battlegrounds</span>.',
+                btn_view_games: 'VEDI GIOCHI',
+                btn_meet_team: 'CONOSCI IL TEAM',
+                studio_titles: '// TITOLI DELLO STUDIO',
+                two_projects: '02 PROGETTI',
+                kicker_projects: '// PROGETTI',
+                kicker_discord: '// SISTEMI DISCORD',
+                bots_network: 'RETE DI AUTOMAZIONE JEKI',
+                kicker_dispatch: '// COMUNICATO DELLO STUDIO',
+                coming_soon_word: 'PROSSIMAMENTE',
+                kicker_credits: '// CREDITI DELLO STUDIO',
+                role_head_devs: 'SVILUPPATORI CAPO',
+                role_head_dev: 'SVILUPPATORE CAPO',
+                role_exec_devs: 'SVILUPPATORI ESECUTIVI',
+                role_exec_dev: 'SVILUPPATORE ESECUTIVO',
+                kicker_profile: '// PROFILO DELLO STUDIO',
+                about_heading: 'SU JEKI GAMES',
+                about_p1: '<strong class="text-white">Jeki Games</strong> è uno studio indipendente di sviluppo videogiochi focalizzato sulla creazione di esperienze uniche, coinvolgenti e memorabili attraverso passione e lavoro di squadra.',
+                about_p2: 'Dietro ogni progetto c’è un team di sviluppatori e creativi che collabora su programmazione, game design, interfacce, animazioni, effetti visivi e sound design.',
+                about_p3: 'Crediamo che i grandi giochi richiedano creatività, collaborazione, dedizione e miglioramento continuo. Diamo valore sia alle persone dietro i progetti che alle community che li supportano.',
+                about_p4: 'Come studio indipendente, impariamo e cresciamo costantemente verso nuovi obiettivi per creare esperienze indimenticabili.',
+                kicker_contact: '// COMMUNITY & CONTATTI',
+                join_community_title: 'UNISCITI ALLA COMMUNITY JEKI GAMES',
+                official_email_label: 'EMAIL UFFICIALE:',
+                discord_server_btn: 'SERVER DISCORD',
+                copy_email_btn: 'COPIA EMAIL',
+                email_label: 'EMAIL:',
+                join_discord_btn: 'ENTRA SU DISCORD',
+                contact_studio_btn: 'CONTATTA LO STUDIO',
+                copyright_text: '© 2026 JEKI GAMES. TUTTI I DIRITTI RISERVATI.',
+                title_prefix: 'TITOLO'
+            },
+            ru: {
+                nav_home: 'Главная',
+                nav_games: 'Игры',
+                nav_bots: 'Боты',
+                nav_bulletins: 'Бюллетени Jeki',
+                nav_team: 'Команда',
+                nav_about: 'О Нас',
+                menu_btn: 'МЕНЮ',
+                hero_badge: 'НЕЗАВИСИМАЯ ИГРОВАЯ СТУДИЯ',
+                hero_desc: 'Создаём уникальные, захватывающие и незабываемые игровые миры. Создатели <span class="text-white font-semibold">Ego Strikers</span> и <span class="text-white font-semibold">Elemental Battlegrounds</span>.',
+                btn_view_games: 'СМОТРЕТЬ ИГРЫ',
+                btn_meet_team: 'НАША КОМАНДА',
+                studio_titles: '// ПРОЕКТЫ СТУДИИ',
+                two_projects: '02 ПРОЕКТА',
+                kicker_projects: '// ПРОЕКТЫ',
+                kicker_discord: '// СИСТЕМЫ DISCORD',
+                bots_network: 'СЕТЬ АВТОМАТИЗАЦИИ JEKI',
+                kicker_dispatch: '// СВОДКА СТУДИИ',
+                coming_soon_word: 'СКОРО',
+                kicker_credits: '// СОЗДАТЕЛИ СТУДИИ',
+                role_head_devs: 'ГЛАВНЫЕ РАЗРАБОТЧИКИ',
+                role_head_dev: 'ГЛАВНЫЙ РАЗРАБОТЧИК',
+                role_exec_devs: 'ИСПОЛНИТЕЛЬНЫЕ РАЗРАБОТЧИКИ',
+                role_exec_dev: 'ИСПОЛНИТЕЛЬНЫЙ РАЗРАБОТЧИК',
+                kicker_profile: '// ПРОФИЛЬ СТУДИИ',
+                about_heading: 'О JEKI GAMES',
+                about_p1: '<strong class="text-white">Jeki Games</strong> — независимая студия разработки игр, создающая уникальные и запоминающиеся игровые проекты благодаря страсти и командной работе.',
+                about_p2: 'За каждым проектом стоит команда разработчиков и художников: от программирования и геймдизайна до интерфейсов, анимации, визуальных эффектов и звука.',
+                about_p3: 'Мы верим, что великие игры рождаются из творчества, сотрудничества и постоянного развития. Мы ценим как нашу команду, так и сообщество игроков.',
+                about_p4: 'Как независимая студия, мы постоянно учимся, растём и движемся к новым целям, создавая незабываемые впечатления.',
+                kicker_contact: '// СООБЩЕСТВО И КОНТАКТЫ',
+                join_community_title: 'ПРИСОЕДИНЯЙТЕСЬ К JEKI GAMES',
+                official_email_label: 'ОФИЦИАЛЬНАЯ ПОЧТА:',
+                discord_server_btn: 'СЕРВЕР DISCORD',
+                copy_email_btn: 'КОПИРОВАТЬ ПОЧТУ',
+                email_label: 'ПОЧТА:',
+                join_discord_btn: 'ВОЙТИ В DISCORD',
+                contact_studio_btn: 'СВЯЗАТЬСЯ СО СТУДИЕЙ',
+                copyright_text: '© 2026 JEKI GAMES. ВСЕ ПРАВА ЗАЩИЩЕНЫ.',
+                title_prefix: 'ПРОЕКТ'
+            },
+            tr: {
+                nav_home: 'Ana Sayfa',
+                nav_games: 'Oyunlar',
+                nav_bots: 'Botlar',
+                nav_bulletins: 'Jeki Bültenleri',
+                nav_team: 'Ekip',
+                nav_about: 'Hakkımızda',
+                menu_btn: 'MENÜ',
+                hero_badge: 'BAĞIMSIZ OYUN STÜDYOSU',
+                hero_desc: 'Benzersiz, sürükleyici ve unutulmaz oyun deneyimleri üretiyoruz. <span class="text-white font-semibold">Ego Strikers</span> ve <span class="text-white font-semibold">Elemental Battlegrounds</span> yapımcısı.',
+                btn_view_games: 'OYUNLARI GÖR',
+                btn_meet_team: 'EKİPLE TANIŞ',
+                studio_titles: '// STÜDYO OYUNLARI',
+                two_projects: '02 PROJE',
+                kicker_projects: '// PROJELER',
+                kicker_discord: '// DISCORD SİSTEMLERİ',
+                bots_network: 'JEKI OTOMASYON AĞI',
+                kicker_dispatch: '// STÜDYO DUYURUSU',
+                coming_soon_word: 'YAKINDA',
+                kicker_credits: '// STÜDYO EKİBİ',
+                role_head_devs: 'BAŞ GELİŞTİRİCİLER',
+                role_head_dev: 'BAŞ GELİŞTİRİCİ',
+                role_exec_devs: 'YÖNETİCİ GELİŞTİRİCİLER',
+                role_exec_dev: 'YÖNETİCİ GELİŞTİRİCİ',
+                kicker_profile: '// STÜDYO PROFİLİ',
+                about_heading: 'JEKI GAMES HAKKINDA',
+                about_p1: '<strong class="text-white">Jeki Games</strong>, tutku ve ekip çalışmasıyla benzersiz, sürükleyici ve unutulmaz oyun deneyimleri yaratmaya odaklanan bağımsız bir oyun geliştirme stüdyosudur.',
+                about_p2: 'Her projenin arkasında programlama ve oyun tasarımından arayüzlere, animasyonlara, görsel efektlere ve ses tasarımına kadar çalışan yaratıcı bir ekip vardır.',
+                about_p3: 'Harika oyunların yaratıcılık, iş birliği ve sürekli gelişimle inşa edildiğine inanıyoruz. Projelerimizin arkasındaki ekibe ve topluluğumuza değer veriyoruz.',
+                about_p4: 'Bağımsız bir stüdyo olarak sürekli öğreniyor, büyüyor ve hatırlanmaya değer deneyimler yaratmak için yeni hedeflere ilerliyoruz.',
+                kicker_contact: '// TOPLULUK & İLETİŞİM',
+                join_community_title: 'JEKI GAMES TOPLULUĞUNA KATIL',
+                official_email_label: 'RESMİ E-POSTA:',
+                discord_server_btn: 'DISCORD SUNUCUSU',
+                copy_email_btn: 'E-POSTAYI KOPYALA',
+                email_label: 'E-POSTA:',
+                join_discord_btn: 'DISCORD’A KATIL',
+                contact_studio_btn: 'STÜDYO İLE İLETİŞİM',
+                copyright_text: '© 2026 JEKI GAMES. TÜM HAKLARI SAKLIDIR.',
+                title_prefix: 'OYUN'
+            },
+            ar: {
+                nav_home: 'الرئيسية',
+                nav_games: 'الألعاب',
+                nav_bots: 'البوتات',
+                nav_bulletins: 'نشرات جيكي',
+                nav_team: 'الفريق',
+                nav_about: 'من نحن',
+                menu_btn: 'القائمة',
+                hero_badge: 'استوديو ألعاب مستقل',
+                hero_desc: 'نصنع تجارب ألعاب فريدة وغامرة لا تُنسى. موطن <span class="text-white font-semibold">Ego Strikers</span> و <span class="text-white font-semibold">Elemental Battlegrounds</span>.',
+                btn_view_games: 'عرض الألعاب',
+                btn_meet_team: 'تعرّف على الفريق',
+                studio_titles: '// عناوين الاستوديو',
+                two_projects: '02 مشاريع',
+                kicker_projects: '// المشاريع',
+                kicker_discord: '// أنظمة ديسكورد',
+                bots_network: 'شبكة أتمتة جيكي',
+                kicker_dispatch: '// نشرة الاستوديو',
+                coming_soon_word: 'قريباً',
+                kicker_credits: '// فريق العمل',
+                role_head_devs: 'المطورون الرئيسيون',
+                role_head_dev: 'مطور رئيسي',
+                role_exec_devs: 'المطورون التنفيذيون',
+                role_exec_dev: 'مطور تنفيذي',
+                kicker_profile: '// ملف الاستوديو',
+                about_heading: 'عن JEKI GAMES',
+                about_p1: '<strong class="text-white">Jeki Games</strong> هو استوديو مستقل لتطوير الألعاب يركز على ابتكار تجارب لعب فريدة وغامرة لا تُنسى من خلال الشغف والعمل الجماعي.',
+                about_p2: 'خلف كل مشروع فريق من المطورين والمبدعين يعملون معاً في البرمجة وتصميم الألعاب والواجهات والرسوم المتحركة والمؤثرات البصرية والصوتية.',
+                about_p3: 'نؤمن بأن الألعاب الرائعة تُبنى بالإبداع والتعاون والتفاني والتطوير المستمر، ونقدّر فريقنا ومجتمع اللاعبين على حد سواء.',
+                about_p4: 'كاستوديو مستقل، نتعلم وننمو باستمرار نحو أهداف جديدة لصنع تجارب تستحق التذكر.',
+                kicker_contact: '// المجتمع والتواصل',
+                join_community_title: 'انضم إلى مجتمع JEKI GAMES',
+                official_email_label: 'البريد الرسمي:',
+                discord_server_btn: 'خادم ديسكورد',
+                copy_email_btn: 'نسخ البريد',
+                email_label: 'البريد:',
+                join_discord_btn: 'انضم إلى ديسكورد',
+                contact_studio_btn: 'تواصل مع الاستوديو',
+                copyright_text: '© 2026 JEKI GAMES. جميع الحقوق محفوظة.',
+                title_prefix: 'عنوان'
+            },
+            ko: {
+                nav_home: '홈',
+                nav_games: '게임',
+                nav_bots: '봇',
+                nav_bulletins: 'Jeki 소식',
+                nav_team: '팀',
+                nav_about: '소개',
+                menu_btn: '메뉴',
+                hero_badge: '인디펜던트 게임 스튜디오',
+                hero_desc: '독창적이고 몰입감 넘치는 잊지 못할 게임 경험을 만듭니다. <span class="text-white font-semibold">Ego Strikers</span>와 <span class="text-white font-semibold">Elemental Battlegrounds</span>의 개발 스튜디오.',
+                btn_view_games: '게임 보기',
+                btn_meet_team: '팀 만나기',
+                studio_titles: '// 스튜디오 타이틀',
+                two_projects: '02 프로젝트',
+                kicker_projects: '// 프로젝트',
+                kicker_discord: '// DISCORD 시스템',
+                bots_network: 'JEKI 자동화 네트워크',
+                kicker_dispatch: '// 스튜디오 소식',
+                coming_soon_word: '출시 예정',
+                kicker_credits: '// 스튜디오 크레딧',
+                role_head_devs: '헤드 개발자',
+                role_head_dev: '헤드 개발자',
+                role_exec_devs: '총괄 개발자',
+                role_exec_dev: '총괄 개발자',
+                kicker_profile: '// 스튜디오 프로필',
+                about_heading: 'JEKI GAMES 소개',
+                about_p1: '<strong class="text-white">Jeki Games</strong>는 열정과 팀워크를 바탕으로 독창적이고 몰입감 있는 게임 경험을 만드는 독립 게임 개발 스튜디오입니다.',
+                about_p2: '모든 프로젝트의 뒤에는 프로그래밍과 게임 디자인부터 UI, 애니메이션, 시각 효과, 사운드 디자인까지 완성도를 높이는 개발자와 크리에이터 팀이 있습니다.',
+                about_p3: '훌륭한 게임은 창의성, 협업, 헌신, 그리고 끊임없는 발전을 통해 만들어진다고 믿습니다. 우리는 팀원들과 커뮤니티 모두를 소중히 여깁니다.',
+                about_p4: '독립 스튜디오로서 끊임없이 배우고 성장하며 기억에 남을 경험을 만들기 위해 새로운 목표를 향해 나아갑니다.',
+                kicker_contact: '// 커뮤니티 및 문의',
+                join_community_title: 'JEKI GAMES 커뮤니티 참여하기',
+                official_email_label: '공식 이메일:',
+                discord_server_btn: 'DISCORD 서버',
+                copy_email_btn: '이메일 복사',
+                email_label: '이메일:',
+                join_discord_btn: 'DISCORD 참여',
+                contact_studio_btn: '스튜디오 문의',
+                copyright_text: '© 2026 JEKI GAMES. ALL RIGHTS RESERVED.',
+                title_prefix: '타이틀'
+            },
+            zh: {
+                nav_home: '首页',
+                nav_games: '游戏',
+                nav_bots: '机器人',
+                nav_bulletins: 'Jeki 公告',
+                nav_team: '团队',
+                nav_about: '关于我们',
+                menu_btn: '菜单',
+                hero_badge: '独立游戏工作室',
+                hero_desc: '打造独特、沉浸且令人难忘的游戏体验。<span class="text-white font-semibold">Ego Strikers</span> 与 <span class="text-white font-semibold">Elemental Battlegrounds</span> 的开发工作室。',
+                btn_view_games: '查看游戏',
+                btn_meet_team: '认识团队',
+                studio_titles: '// 工作室作品',
+                two_projects: '02 个项目',
+                kicker_projects: '// 项目列表',
+                kicker_discord: '// DISCORD 系统',
+                bots_network: 'JEKI 自动化网络',
+                kicker_dispatch: '// 工作室简报',
+                coming_soon_word: '敬请期待',
+                kicker_credits: '// 工作室名单',
+                role_head_devs: '首席开发者',
+                role_head_dev: '首席开发者',
+                role_exec_devs: '执行开发者',
+                role_exec_dev: '执行开发者',
+                kicker_profile: '// 工作室简介',
+                about_heading: '关于 JEKI GAMES',
+                about_p1: '<strong class="text-white">Jeki Games</strong> 是一家独立游戏开发工作室，致力于通过热情与团队合作打造独特、沉浸且令人难忘的游戏体验。',
+                about_p2: '每个项目背后都有一支涵盖程序开发、游戏设计、界面、动画、视觉特效和音效设计的创作团队，力求让每个细节都精致且富有意义。',
+                about_p3: '我们相信伟大的游戏源于创造力、协作与持续进步。我们同样珍视项目背后的每一位开发者以及支持我们的玩家社区。',
+                about_p4: '作为独立工作室，我们不断学习与成长，迈向新的目标，创造值得铭记的游戏体验。',
+                kicker_contact: '// 社区与联系',
+                join_community_title: '加入 JEKI GAMES 社区',
+                official_email_label: '官方邮箱:',
+                discord_server_btn: 'DISCORD 服务器',
+                copy_email_btn: '复制邮箱',
+                email_label: '邮箱:',
+                join_discord_btn: '加入 DISCORD',
+                contact_studio_btn: '联系工作室',
+                copyright_text: '© 2026 JEKI GAMES. 保留所有权利。',
+                title_prefix: '作品'
+            }
+        };
+
+        let currentLang = localStorage.getItem(STORAGE_KEY_LANG) || 'en';
+
+        function toggleLangMenu() {
+            const dropdown = document.getElementById('lang-dropdown');
+            if (dropdown) dropdown.classList.toggle('hidden');
         }
 
-        function copyStudioEmail() {
-            const temp = document.createElement('textarea');
-            temp.value = JEKI_STUDIO_CONFIG.studioEmail;
-            document.body.appendChild(temp);
-            temp.select();
-            document.execCommand('copy');
-            document.body.removeChild(temp);
-            showStudioToast('EMAIL COPIED TO CLIPBOARD');
+        function setLanguage(langCode) {
+            if (!I18N_STRINGS[langCode]) langCode = 'en';
+            currentLang = langCode;
+            localStorage.setItem(STORAGE_KEY_LANG, langCode);
+            document.documentElement.lang = langCode;
+            document.documentElement.dir = langCode === 'ar' ? 'rtl' : 'ltr';
+
+            const codeBadge = document.getElementById('current-lang-code');
+            if (codeBadge) codeBadge.textContent = langCode.toUpperCase();
+
+            document.querySelectorAll('.lang-opt').forEach(btn => {
+                const isSelected = btn.getAttribute('data-lang-opt') === langCode;
+                if (isSelected) {
+                    btn.classList.add('text-white');
+                    btn.classList.remove('text-neutral-300');
+                } else {
+                    btn.classList.remove('text-white');
+                    btn.classList.add('text-neutral-300');
+                }
+            });
+
+            const dict = I18N_STRINGS[langCode] || I18N_STRINGS.en;
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key]) el.textContent = dict[key];
+            });
+            document.querySelectorAll('[data-i18n-html]').forEach(el => {
+                const key = el.getAttribute('data-i18n-html');
+                if (dict[key]) el.innerHTML = dict[key];
+            });
+
+            const dropdown = document.getElementById('lang-dropdown');
+            if (dropdown) dropdown.classList.add('hidden');
+
+            renderGamesViews();
         }
+
+        document.addEventListener('click', (e) => {
+            const wrapper = document.getElementById('lang-selector-wrapper');
+            const dropdown = document.getElementById('lang-dropdown');
+            if (wrapper && dropdown && !wrapper.contains(e.target)) {
+                dropdown.classList.add('hidden');
+            }
+        });
 
         // =========================================================================
-        // LIGHT / DARK THEME TOGGLE
+        // THEME, TOAST & CLIPBOARD HELPERS
         // =========================================================================
         function applyTheme(theme) {
-            const htmlEl = document.documentElement;
-            const iconEl = document.getElementById('theme-icon');
-            const labelEl = document.getElementById('theme-label');
-
-            if (theme === 'light') {
-                htmlEl.classList.add('light-theme');
-                if (iconEl) iconEl.textContent = '☾';
-                if (labelEl) labelEl.textContent = 'DARK';
-            } else {
-                htmlEl.classList.remove('light-theme');
-                if (iconEl) iconEl.textContent = '☀';
-                if (labelEl) labelEl.textContent = 'LIGHT';
-            }
+            const isLight = theme === 'light';
+            document.documentElement.classList.toggle('light-theme', isLight);
+            const icon = document.getElementById('theme-icon');
+            const label = document.getElementById('theme-label');
+            if (icon) icon.textContent = isLight ? '☾' : '☀';
+            if (label) label.textContent = isLight ? 'DARK' : 'LIGHT';
         }
 
         function toggleTheme() {
@@ -758,16 +1327,41 @@
             applyTheme(nextTheme);
         }
 
+        let toastTimer = null;
+        function showStudioToast(message) {
+            const toast = document.getElementById('studio-toast');
+            const text = document.getElementById('studio-toast-text');
+            if (!toast || !text) return;
+            text.textContent = message;
+            toast.classList.remove('hidden');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3000);
+        }
+
+        function copyStudioEmail() {
+            const temp = document.createElement('textarea');
+            temp.value = JEKI_STUDIO_CONFIG.studioEmail;
+            document.body.appendChild(temp);
+            temp.select();
+            try {
+                document.execCommand('copy');
+                showStudioToast('EMAIL COPIED TO CLIPBOARD');
+            } catch (err) {
+                showStudioToast(JEKI_STUDIO_CONFIG.studioEmail);
+            }
+            document.body.removeChild(temp);
+        }
+
         // =========================================================================
-        // SUPABASE REST SYNC ENGINE
+        // SUPABASE CLOUD SYNC HELPERS
         // =========================================================================
         function isSupabaseConfigured() {
-            return (
+            return Boolean(
                 JEKI_STUDIO_CONFIG.supabaseUrl &&
-                JEKI_STUDIO_CONFIG.supabaseUrl.startsWith('https://') &&
-                !JEKI_STUDIO_CONFIG.supabaseUrl.includes('YOUR_PROJECT_ID') &&
                 JEKI_STUDIO_CONFIG.supabaseAnonKey &&
-                !JEKI_STUDIO_CONFIG.supabaseAnonKey.includes('YOUR_SUPABASE_ANON_KEY')
+                !JEKI_STUDIO_CONFIG.supabaseUrl.includes('YOUR_PROJECT_ID')
             );
         }
 
@@ -776,114 +1370,98 @@
             if (badge) badge.textContent = text;
         }
 
-        async function fetchCloudState(key) {
+        async function fetchCloudState(stateId) {
             if (!isSupabaseConfigured()) return null;
             try {
-                const url = `${JEKI_STUDIO_CONFIG.supabaseUrl}/rest/v1/jeki_studio_state?id=eq.${encodeURIComponent(key)}&select=data`;
-                const res = await fetch(url, {
-                    headers: {
-                        'apikey': JEKI_STUDIO_CONFIG.supabaseAnonKey,
-                        'Authorization': `Bearer ${JEKI_STUDIO_CONFIG.supabaseAnonKey}`
+                const res = await fetch(
+                    `${JEKI_STUDIO_CONFIG.supabaseUrl}/rest/v1/jeki_studio_state?id=eq.${encodeURIComponent(stateId)}&select=data`,
+                    {
+                        headers: {
+                            apikey: JEKI_STUDIO_CONFIG.supabaseAnonKey,
+                            Authorization: `Bearer ${JEKI_STUDIO_CONFIG.supabaseAnonKey}`
+                        }
                     }
-                });
+                );
                 if (!res.ok) return null;
                 const rows = await res.json();
                 return rows && rows.length > 0 ? rows[0].data : null;
-            } catch (e) {
+            } catch (err) {
                 return null;
             }
         }
 
-        async function pushCloudState(key, data) {
+        async function pushCloudState(stateId, payload) {
             if (!isSupabaseConfigured()) return false;
             try {
                 updateSyncStatusBadge('SYNCING...');
-                const url = `${JEKI_STUDIO_CONFIG.supabaseUrl}/rest/v1/jeki_studio_state`;
-                const res = await fetch(url, {
-                    method: 'POST',
-                    headers: {
-                        'apikey': JEKI_STUDIO_CONFIG.supabaseAnonKey,
-                        'Authorization': `Bearer ${JEKI_STUDIO_CONFIG.supabaseAnonKey}`,
-                        'Content-Type': 'application/json',
-                        'Prefer': 'resolution=merge-duplicates'
-                    },
-                    body: JSON.stringify({
-                        id: key,
-                        data: data,
-                        updated_at: new Date().toISOString()
-                    })
-                });
-                if (res.ok) {
-                    updateSyncStatusBadge('SUPABASE LIVE');
-                    return true;
-                }
-                updateSyncStatusBadge('SYNC ERROR');
-                return false;
-            } catch (e) {
+                const res = await fetch(
+                    `${JEKI_STUDIO_CONFIG.supabaseUrl}/rest/v1/jeki_studio_state`,
+                    {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            apikey: JEKI_STUDIO_CONFIG.supabaseAnonKey,
+                            Authorization: `Bearer ${JEKI_STUDIO_CONFIG.supabaseAnonKey}`,
+                            Prefer: 'resolution=merge-duplicates'
+                        },
+                        body: JSON.stringify({
+                            id: stateId,
+                            data: payload,
+                            updated_at: new Date().toISOString()
+                        })
+                    }
+                );
+                updateSyncStatusBadge(res.ok ? 'SUPABASE LIVE' : 'SYNC ERROR');
+                return res.ok;
+            } catch (err) {
                 updateSyncStatusBadge('OFFLINE');
                 return false;
             }
         }
 
         // =========================================================================
-        // DEFAULT DATA & STORAGE HELPERS
+        // DEFAULT STUDIO DATA & LOCAL STORAGE LOADERS
         // =========================================================================
         const defaultGamesData = [
-            {
-                id: 'ego-strikers',
-                title: 'Ego Strikers',
-                status: 'COMING SOON...'
-            },
-            {
-                id: 'elemental-battlegrounds',
-                title: 'Elemental Battlegrounds',
-                status: 'COMING SOON...'
-            }
+            { id: 'game-ego-strikers', title: 'Ego Strikers', status: 'COMING SOON...' },
+            { id: 'game-elemental-battlegrounds', title: 'Elemental Battlegrounds', status: 'COMING SOON...' }
         ];
 
         const defaultBulletinsData = [
             {
-                id: 'es-b1',
+                id: 'bul-ego-1',
                 series: 'ego-strikers',
                 issue: 1,
-                headline: 'Ego Strikers Bulletin #1 — Foundation & Pitch Physics',
+                headline: 'Ego Strikers — First Studio Dispatch',
                 date: 'Dec 06, 2026',
-                body: 'Welcome to the first official Ego Strikers bulletin.\n\nOur engineering team is focused on responsive ball physics, crisp movement mechanics, and high-tempo stadium flow.'
+                body: 'Welcome to the official Jeki Bulletins archive for Ego Strikers. Further updates and developer notes will be published here.'
             },
             {
-                id: 'eb-b1',
+                id: 'bul-ebg-1',
                 series: 'elemental-battlegrounds',
                 issue: 1,
-                headline: 'Elemental Battlegrounds Bulletin #1 — Combat Architecture',
+                headline: 'Elemental Battlegrounds — First Studio Dispatch',
                 date: 'Dec 06, 2026',
-                body: 'Welcome to Elemental Battlegrounds Bulletin #1.\n\nWe are crafting elemental combat systems, visual effects, and arena environments built for competitive mastery.'
+                body: 'Welcome to the official Jeki Bulletins archive for Elemental Battlegrounds. Stay tuned for upcoming studio dispatches.'
             }
         ];
 
         const defaultBotsData = [
             {
-                id: 'jeki-guard',
+                id: 'bot-jeki-guard',
                 name: 'Jeki Guard',
                 tag: 'BOT-01',
                 status: 'COMING SOON...',
-                desc: 'Official Jeki Games Discord verification, moderation, and release dispatch bot.'
-            },
-            {
-                id: 'striker-tracker',
-                name: 'Striker Tracker',
-                tag: 'BOT-02',
-                status: 'COMING SOON...',
-                desc: 'Match stats and competitive leaderboard companion bot for Ego Strikers.'
+                desc: 'Official Jeki Games Discord community moderation and utility bot.'
             }
         ];
 
         function loadGames() {
             try {
                 const raw = localStorage.getItem(STORAGE_KEY_GAMES);
-                if (!raw) return [...defaultGamesData];
-                const parsed = JSON.parse(raw);
+                const parsed = raw ? JSON.parse(raw) : null;
                 return Array.isArray(parsed) && parsed.length > 0 ? parsed : [...defaultGamesData];
-            } catch (e) {
+            } catch (err) {
                 return [...defaultGamesData];
             }
         }
@@ -896,10 +1474,9 @@
         function loadBulletins() {
             try {
                 const raw = localStorage.getItem(STORAGE_KEY_BULLETINS);
-                if (!raw) return [...defaultBulletinsData];
-                const parsed = JSON.parse(raw);
+                const parsed = raw ? JSON.parse(raw) : null;
                 return Array.isArray(parsed) ? parsed : [...defaultBulletinsData];
-            } catch (e) {
+            } catch (err) {
                 return [...defaultBulletinsData];
             }
         }
@@ -912,10 +1489,9 @@
         function loadBots() {
             try {
                 const raw = localStorage.getItem(STORAGE_KEY_BOTS);
-                if (!raw) return [...defaultBotsData];
-                const parsed = JSON.parse(raw);
+                const parsed = raw ? JSON.parse(raw) : null;
                 return Array.isArray(parsed) ? parsed : [...defaultBotsData];
-            } catch (e) {
+            } catch (err) {
                 return [...defaultBotsData];
             }
         }
@@ -946,21 +1522,29 @@
         // RENDER GAMES (TWO STACKED RECTANGLES ON HOMEPAGE & GAMES PAGE)
         // =========================================================================
         function buildStackedGameRectanglesHTML() {
-            return gamesData.map((g, idx) => `
-                <div onclick="navigateTo('games')" class="cursor-pointer relative overflow-hidden border border-white/25 bg-[#0A0A0E] p-9 sm:p-14 sharp-cut hover:border-white transition-colors group">
-                    <div class="scanline-bar pointer-events-none absolute inset-x-0 top-0 h-12 bg-gradient-to-b from-transparent via-white/10 to-transparent"></div>
-                    <div class="flex items-center justify-between text-sm font-mono text-neutral-400 mb-3">
-                        <span>TITLE 0${idx + 1}</span>
-                        <span>JEKI GAMES</span>
+            const dict = I18N_STRINGS[currentLang] || I18N_STRINGS.en;
+            return gamesData.map((g, idx) => {
+                const rawStatus = String(g.status || 'COMING SOON...');
+                const displayStatus = rawStatus.toUpperCase().startsWith('COMING SOON')
+                    ? `${dict.coming_soon_word}...`
+                    : rawStatus;
+
+                return `
+                    <div onclick="navigateTo('games')" class="cursor-pointer relative overflow-hidden border border-white/25 bg-[#0A0A0E] p-9 sm:p-14 sharp-cut hover:border-white transition-colors group">
+                        <div class="scanline-bar pointer-events-none absolute inset-x-0 top-0 h-12 bg-gradient-to-b from-transparent via-white/10 to-transparent"></div>
+                        <div class="flex items-center justify-between text-sm font-mono text-neutral-400 mb-3">
+                            <span>${escapeHTML(dict.title_prefix)} 0${idx + 1}</span>
+                            <span>JEKI GAMES</span>
+                        </div>
+                        <h2 class="text-3xl sm:text-5xl font-bold uppercase tracking-tight text-white mb-4">
+                            ${escapeHTML(g.title)}
+                        </h2>
+                        <p class="coming-soon-glow text-xl sm:text-3xl font-mono font-bold uppercase tracking-[0.2em] text-neutral-300">
+                            ${escapeHTML(displayStatus)}
+                        </p>
                     </div>
-                    <h2 class="text-3xl sm:text-5xl font-bold uppercase tracking-tight text-white mb-4">
-                        ${escapeHTML(g.title)}
-                    </h2>
-                    <p class="coming-soon-glow text-xl sm:text-3xl font-mono font-bold uppercase tracking-[0.2em] text-neutral-300">
-                        ${escapeHTML(g.status || 'COMING SOON...')}
-                    </p>
-                </div>
-            `).join('');
+                `;
+            }).join('');
         }
 
         function renderGamesViews() {
@@ -1552,6 +2136,20 @@
         window.addEventListener('DOMContentLoaded', () => {
             const savedTheme = localStorage.getItem(STORAGE_KEY_THEME) || 'dark';
             applyTheme(savedTheme);
+
+            const savedLang = localStorage.getItem(STORAGE_KEY_LANG) || 'en';
+            currentLang = savedLang;
+            const dict = I18N_STRINGS[savedLang] || I18N_STRINGS.en;
+            const codeBadge = document.getElementById('current-lang-code');
+            if (codeBadge) codeBadge.textContent = savedLang.toUpperCase();
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key]) el.textContent = dict[key];
+            });
+            document.querySelectorAll('[data-i18n-html]').forEach(el => {
+                const key = el.getAttribute('data-i18n-html');
+                if (dict[key]) el.innerHTML = dict[key];
+            });
 
             document.querySelectorAll('[data-discord-link]').forEach(el => {
                 el.href = JEKI_STUDIO_CONFIG.discordInviteUrl;
